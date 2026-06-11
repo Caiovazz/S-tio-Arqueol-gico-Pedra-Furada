@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parque Pedra Furada – Patrimônio Arqueológico de Venturosa (PE)</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head> 
+<body>
+   
+<header class = "topo">
+    <!--Nav principal do site-->
+    <nav class = "menu">
+        <ul class = "menu-links">
+            <li class="link-desktop-e"><a href="">Sobre o site</a></li>
+            <li class="link-desktop-d"><a href="">O parque</a></li>
+        </ul>
+
+        <button class = "menu-botao" aria-label="abrir menu">
+           <img src="Midia/icone menu.png" alt = "icone menu" class="menu-icon">
+        </button>
+        <img src="Midia/logo.PNG" alt="logo do site" class = "logo">
+        <div class = "idiomas">
+            <img src="Midia/Brasil.png" onclick="trocarIdioma('pt')" alt="portugues" title="Português">
+            <img src="Midia/Eua.png" onclick="trocarIdioma('en')" alt="ingles" title="English" class="eua-img">
+        </div>
+        <div id="google_translate_element"></div>
+        <script>
+           function googleTranslateElementInit() {
+              new google.translate.TranslateElement(
+            { pageLanguage: 'pt' },
+            'google_translate_element'
+          );
+        }
+        </script>
+
+        <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    </nav>
+</header>
+
+<aside class="menu-lateral"> <!--Menu lateral do desktop-->
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="">Contato</a></li>
+        <li><a href="">Sobre o site</a></li>
+        <li><a href="">O parque</a></li>
+    </ul>
+    <div class="logo-menu">
+        <img src="Midia/logo.PNG" alt="logo do site">
+    </div>
+    <button class="fechar-menu" aria-label="fechar menu">
+        <img src="Midia/X.PNG" alt="icone fechar menu" class="icon-fechar">
+    </button>
+</aside>
+
+<main id="inicio">
+    <aside class="menu-mobile">
+       <!--Nav do menu hamburguer para mobile-->
+           <ul>
+              <li><a href="">Inicio</a></li>
+              <li><a href="">Contato</a></li>
+              <li><a href="">Sobre o site</a></li>
+              <li><a href="">O parque </a></li>
+           </ul>
+           <button class="fechar-menu-lateral" aria-label="fechar menu">
+              <img src="Midia/X.PNG" alt="icone fechar menu" class="icon-fechar-lateral">
+           </button>
+    </aside>
+  <section class="imagem-principal">
+     <picture>
+        <source srcset="Midia/imagem principal WEBP.webp" type="image/webp">
+        <img src="Midia/imagem principal JPG.jpg" alt="imagem principal jpeg">
+     </picture>
+  </section>
+  <div class="folha folha-esq">
+    <img src="Midia/folhas E.PNG" alt="folhas">
+  </div>
+  <div class=" folha folha-dir">
+    <img src="Midia/folhas D.PNG" alt="folhas">
+  </div>
+
+  <section class="bloco bloco-1">
+    <h1>Venha Conhecer</h1>
+
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+  </section>
+
+   <h2>teste</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+
+</main>
+<script src="Js/main.js" defer></script>
+<footer>
+    
+</footer>
+</body>
+</html>

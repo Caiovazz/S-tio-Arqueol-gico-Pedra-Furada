@@ -1,0 +1,474 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee+Inline&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=Anton+SC&family=Bungee+Inline&family=Jomhuria&family=League+Gothic&family=Lexend+Deca:wght@805&family=Righteous&family=Rubik+Maps&display=swap');
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+.imagem-principal {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: visible;
+}
+
+
+
+.imagem-principal img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+header {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+}
+
+.menu-links {
+    list-style: none;
+    margin: 0%;
+    padding: 0%;
+    cursor: pointer;
+    
+
+}
+.link-desktop-d {
+    margin-left: 10px;
+    transform: translateY(-12px);
+    position: absolute;
+    right: 230px;
+}
+
+.link-desktop-e {
+    margin-left: 20px;
+    transform: translateY(-12px);
+    position: absolute;
+    left: 750px;
+}
+
+
+.bungee-inline-regular {
+  font-family: "Bungee Inline", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.menu-links a {
+    text-decoration: none;
+    font-family: "Bungee Inline", sans-serif;
+    color: white;
+    display: flex;
+    font-size: 20px !important;
+    line-height: inherit !important;
+    letter-spacing: normal !important;
+    transition: transform 0.3s ease;
+}
+.menu-links a:hover {
+    transform: scale(1.2);
+}
+.menu-botao {
+  background: transparent;
+  border: none;
+  padding: 0;
+  align-items: center;
+  z-index: 999999;
+  cursor: pointer;
+  position: fixed;
+  justify-content: center;
+  top: 20px;
+  left: 230px;
+  transition: transform 0.3s ease;
+}
+.menu-botao:hover {
+    transform: scale(1.3);
+}
+
+.menu-icon {
+    width: 50px;
+    height: 50px;
+    display: block;
+    pointer-events: none;
+    transform: translateY(7px);
+}
+
+.fechar-menu {
+    background: transparent;
+    padding: 0;
+    position: fixed;
+    border: none;
+    align-items: center;
+    cursor: pointer;
+    justify-content: center;
+    top: 20px;
+    left: 30px;
+  }
+
+.fechar-menu::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    left: -100%;
+    transform: translate(50%, 4%);
+    width: 150%;
+    height: 105%;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 1px;
+    z-index: -1;
+    transition: all 0.3s ease;
+}
+
+.fechar-menu:hover::before {
+    background: rgba(0, 0, 0, 0.2);
+}
+  
+.icon-fechar {
+    width: 40px;
+    height: 30px;
+    margin-top: 20px;
+    transform-origin: center center;
+    transition: transform 0.6s ease;
+}
+.icon-fechar:hover {
+    transform: rotate(200deg);
+}
+
+
+body {
+    background-color: #FEE4D5;
+
+}
+.folha img {
+    position: absolute;
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+.folha-dir img {
+    right: 0;
+    transform: translateY(-130px);
+}
+.folha-esq img{
+    left: 0;
+}
+.topo {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background-image: url('../Midia/barra menu.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    /* animação */
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+.link-mobile {
+    display: none;
+}
+
+.logo {
+    height: 210px;
+    max-width: 50%;
+    position: absolute;
+    background: transparent;
+    right: 40%;
+    transform: translateY(13px);
+
+    
+}
+
+.topo.aparecer {
+    transform: translateY(15px);
+    opacity: 1;
+}
+
+.topo.esconder {
+    transform: translateY(-100%);
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 400px;
+    height: 100vh;
+    padding: 40px 20px;
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+    z-index: 1000;
+    overflow: hidden;
+    border: none;
+    background-color: #014124;
+
+    /* Imagem decorativa */
+    background-image: url(../Midia/folhas.PNG);
+    background-size: 60%;
+    background-repeat: no-repeat;
+    background-position: -40px 130%;
+    z-index: 20%;
+
+}
+.menu-lateral a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px; /* Distância do fundo do item */
+    left: 100px;  /* Distância da borda esquerda */
+    right: 5px; /* Distância da borda direita */
+    height: 2px; /* Espessura da linha */
+    background: rgba(158, 158, 158, 0.1);
+    border-radius: 1px;
+    transition: all 0.3s ease;
+    transform: translateY(20px);
+}
+
+
+.menu-lateral.ativo {
+    transform: translateX(0);
+}
+
+.menu-lateral ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    transform: translateY(180px);
+    font-family: "League Gothic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+     'wght' 400;
+}
+
+
+.menu-lateral {
+    padding: 20px 20px;
+    
+}
+
+.menu-lateral a {
+    color: #ffffff;
+    font-family: "Anton SC", sans-serif;
+    text-decoration: none;
+    font-size: 27px;
+    margin-left: 140px;
+    line-height: 1.9;  
+    letter-spacing: 0.5px;
+    word-spacing: 1px; 
+}
+
+.logo-menu {
+    padding: 30px 20px;
+}
+
+.logo-menu img {
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transform: translateY(-360px);
+    margin-left: 25px;
+}
+
+
+.idiomas img {
+    width: 47px;
+    cursor: pointer;
+    margin-right: 7px;
+    position: relative;
+    left: 310px;
+    transition: transform 0.3s ease;
+}
+
+.idiomas img:hover {
+    transform: scale(1.4);
+}
+
+.goog-te-banner-frame {
+  display: none !important;
+}
+.goog-te-gadget {
+  display: none;
+}
+.menu-mobile {
+    display: none;
+}
+
+/*textos do bloco1*/
+
+
+.bloco-1 {
+   
+}
+
+
+@media (max-width: 768px) {
+    html, body {
+        overflow-y: auto;
+        height: auto;
+        position: relative;
+    }
+    .menu-links {
+        display: flex;
+        justify-content: flex-start;
+        padding-left: 200px;
+        margin: 0%;
+        transform: translateY(-5px);
+    }
+    .link-desktop-e, .link-desktop-d {
+        display: none;
+    }
+
+
+    .menu {
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .logo {
+        height: 120px;
+        width: auto;
+        max-width: 70%;
+        object-fit: contain;
+        left: 24%;
+        transform: translateY(-5px);
+
+
+    }
+
+    .idiomas img {
+        width: 29px;
+        justify-content: center;
+        left: -7px;
+        margin: auto;
+        transform: translateY(-6px);
+    }
+
+    .folha img {
+        width: 100px;
+    }
+
+    .folha-dir {
+        right: 0;
+        transform: translateY(80px);
+    }
+
+    .folha-esq {
+        left: 0;
+
+    }
+
+    .menu-lateral {
+        display: none;
+    }
+
+    .menu-botao {
+       left: 60px;
+       margin-top: -7px;
+       transition: transform 0.2s ease;
+        
+    }
+    .menu-botao:hover {
+       transform: scale(1.2);
+    }
+
+    .menu-icon {
+        pointer-events: none;
+        display: block;
+    }
+
+    .menu-mobile {
+       display: block;
+       background-color: #C6672F;
+       transform: translateY(-100%);
+       transition: transform 0.8s ease;
+       position: fixed;
+       top: 0%;
+       left: 0%;
+       margin-bottom: 0%;
+       width: 100%;
+       height: 100vh;
+       z-index: 99999;
+       inset: 0;
+       
+       /*logo*/
+       background-image: url(../Midia/logo.PNG);
+       background-repeat: no-repeat;
+       background-size: 60%;
+       background-position: -30px 0px;
+
+    }
+
+    .menu-mobile.ativo {
+        transform: translateY(0%);
+
+    }
+
+    .menu-mobile ul {
+        list-style: none;
+        margin-top: 170px;
+        gap: 20px;
+        font-family: "Anton SC", sans-serif;
+        font-weight: 400;
+        font-style: normal; 
+        overflow: scroll; 
+
+    }
+
+    .menu-mobile a {
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 25px;
+      line-height: 3.0;  
+      letter-spacing: 1.0px;
+      word-spacing: 1px;
+      color: #ffffffb9;
+      overflow-y: hidden;
+    }
+    
+    .fechar-menu-lateral {
+        background: transparent;
+        border: none;
+        position: fixed;
+        align-items: center;
+        justify-content: center;
+        right: 30px;
+        top: 60px;
+    }
+
+    .icon-fechar-lateral {
+        width: 40px;
+        height: auto;
+        transition: transform 0.4s ease;
+
+    }
+    .icon-fechar-lateral:hover {
+       transform: rotate(200deg);
+    }
+    
+}
