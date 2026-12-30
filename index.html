@@ -3,99 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Parque Pedra Furada – Patrimônio Arqueológico de Venturosa (PE). Conheça a história, o parque e informações institucionais.">
     <title>Parque Pedra Furada – Patrimônio Arqueológico de Venturosa (PE)</title>
+
+    <!-- Google Fonts (apenas as famílias utilizadas no projeto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bungee+Inline&family=League+Gothic&family=Lora:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="CSS/style.css">
-</head> 
+</head>
 <body>
-   
-<header class = "topo">
-    <!--Nav principal do site-->
-    <nav class = "menu">
-        <ul class = "menu-links">
-            <li class="link-desktop-e"><a href="">Sobre o site</a></li>
-            <li class="link-desktop-d"><a href="">O parque</a></li>
-        </ul>
+    <div class="transicao-pagina transicao-dia" aria-hidden="true"></div>
 
-        <button class = "menu-botao" aria-label="abrir menu">
-           <img src="Midia/icone menu.png" alt = "icone menu" class="menu-icon">
-        </button>
-        <img src="Midia/logo.PNG" alt="logo do site" class = "logo">
-        <div class = "idiomas">
-            <img src="Midia/Brasil.png" onclick="trocarIdioma('pt')" alt="portugues" title="Português">
-            <img src="Midia/Eua.png" onclick="trocarIdioma('en')" alt="ingles" title="English" class="eua-img">
+    <header class="topo">
+        <!-- Navegação principal do site -->
+        <nav class="menu" aria-label="Navegação principal">
+            <ul class="menu-links">
+                <li class="link-desktop-e"><a href="#sobre">Sobre o site</a></li>
+                <li class="link-desktop-d"><a href="parque.html">O parque</a></li>
+            </ul>
+
+            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+                <img src="Midia/icone menu.png" alt="" class="menu-icon" aria-hidden="true">
+            </button>
+
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada" class="logo">
+
+            <div class="idiomas" role="group" aria-label="Seletor de idioma">
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('pt')" aria-label="Traduzir para Português" title="Português">
+                    <img src="Midia/Brasil.png" alt="Bandeira do Brasil">
+                </button>
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('en')" aria-label="Traduzir para Inglês" title="English">
+                    <img src="Midia/Eua.png" alt="Bandeira dos Estados Unidos" class="eua-img">
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Menu lateral (Desktop) -->
+    <aside class="menu-lateral" aria-label="Menu lateral">
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#sobre">Sobre o site</a></li>
+                <li><a href="parque.html">O parque</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-menu">
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada">
         </div>
-        <div id="google_translate_element"></div>
-        <script>
-           function googleTranslateElementInit() {
-              new google.translate.TranslateElement(
-            { pageLanguage: 'pt' },
-            'google_translate_element'
-          );
-        }
-        </script>
 
-        <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    </nav>
-</header>
-
-<aside class="menu-lateral"> <!--Menu lateral do desktop-->
-    <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="">Contato</a></li>
-        <li><a href="">Sobre o site</a></li>
-        <li><a href="">O parque</a></li>
-    </ul>
-    <div class="logo-menu">
-        <img src="Midia/logo.PNG" alt="logo do site">
-    </div>
-    <button class="fechar-menu" aria-label="fechar menu">
-        <img src="Midia/X.PNG" alt="icone fechar menu" class="icon-fechar">
-    </button>
-</aside>
-
-<main id="inicio">
-    <aside class="menu-mobile">
-       <!--Nav do menu hamburguer para mobile-->
-           <ul>
-              <li><a href="">Inicio</a></li>
-              <li><a href="">Contato</a></li>
-              <li><a href="">Sobre o site</a></li>
-              <li><a href="">O parque </a></li>
-           </ul>
-           <button class="fechar-menu-lateral" aria-label="fechar menu">
-              <img src="Midia/X.PNG" alt="icone fechar menu" class="icon-fechar-lateral">
-           </button>
+        <button type="button" class="fechar-menu" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar" aria-hidden="true">
+        </button>
     </aside>
-  <section class="imagem-principal">
-     <picture>
-        <source srcset="Midia/imagem principal WEBP.webp" type="image/webp">
-        <img src="Midia/imagem principal JPG.jpg" alt="imagem principal jpeg">
-     </picture>
-  </section>
-  <div class="folha folha-esq">
-    <img src="Midia/folhas E.PNG" alt="folhas">
-  </div>
-  <div class=" folha folha-dir">
-    <img src="Midia/folhas D.PNG" alt="folhas">
-  </div>
 
-  <section class="bloco bloco-1">
-    <h1>Venha Conhecer</h1>
+    <!-- Menu hambúrguer (Mobile) -->
+    <aside class="menu-mobile" aria-label="Menu mobile">
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#contato">Contato</a></li>
+                <li><a href="#sobre">Sobre o site</a></li>
+                <li><a href="parque.html">O parque</a></li>
+            </ul>
+        </nav>
 
-      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
-  </section>
+        <button type="button" class="fechar-menu-lateral" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar-lateral" aria-hidden="true">
+        </button>
+    </aside>
 
-   <h2>teste</h2>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic mollitia deleniti ab neque labore corrupti officia ratione totam consequuntur sit! Quaerat eos ad quasi modi id! Odit minima inventore suscipit.</p>
+    <main id="inicio">
+        <section class="imagem-principal" aria-label="Banner principal">
+            <picture>
+                <source srcset="Midia/imagem principal WEBP.webp" type="image/webp">
+                <img src="Midia/imagem principal JPG.jpg" alt="Vista do Parque Pedra Furada em Venturosa (PE)">
+            </picture>
+        </section>
 
-</main>
-<script src="Js/main.js" defer></script>
-<footer>
-    
-</footer>
+        <div class="folha folha-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="">
+        </div>
+        <div class="folha folha-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="">
+        </div>
+
+        <section class="bloco bloco-1">
+            <h1>Nossa história está gravada nas pedras. Preservá-la é responsabilidade de todos.</h1>
+            <p>A Pedra Furada é mais do que uma paisagem bonita: é parte da história, da identidade e do patrimônio do nosso município. Preservá-la é um compromisso de todos nós.</p>
+        </section>
+
+        <div class="folha folha-esq folha-meio-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="">
+        </div>
+        <div class="folha folha-dir folha-meio-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="">
+        </div>
+
+        <section class="bloco bloco-teste">
+            <h2>Uma viagem ao passado</h2>
+            <p>Imagine voltar milhares de anos no tempo e conhecer uma paisagem muito diferente da que vemos hoje. Antes de nós, povos antigos habitaram esta região e deixaram marcas de sua existência nas rochas, registrando aspectos de sua história por meio das pinturas rupestres.</p>
+
+            <figure class="video-passado-container">
+                <div class="video-moldura">
+                    <video class="video-passado" autoplay muted loop playsinline preload="metadata" aria-label="Reconstrução visual da transição de anos no Parque Pedra Furada">
+                        <source src="Midia/video transição de anos ia.mp4" type="video/mp4">
+                        Seu navegador não suporta a reprodução de vídeo.
+                    </video>
+                </div>
+                <figcaption class="video-legenda">Reconstrução ilustrativa da passagem do tempo sobre a paisagem</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-titulo">Parque Pedra Furada – Venturosa/PE</p>
+            <p class="rodape-creditos">Desenvolvido por Caio Vaz – Projeto de Atividade Extensionista.</p>
+            <span class="rodape-divisor" aria-hidden="true"></span>
+            <p class="rodape-direitos">&copy; 2026 – Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Container oculto do Google Translate -->
+    <div id="google_translate_element"></div>
+
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'pt' },
+                'google_translate_element'
+            );
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="Js/main.js" defer></script>
 </body>
 </html>

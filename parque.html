@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Saiba como chegar ao Parque Municipal Pedra Furada em Venturosa (PE) e planeje sua visita ao patrimônio arqueológico.">
+    <title>O Parque – Parque Pedra Furada (Venturosa/PE)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bungee+Inline&family=League+Gothic&family=Lora:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+    <div class="transicao-pagina transicao-noite ativa" aria-hidden="true"></div>
+
+    <header class="topo">
+        <!-- Navegação principal do site -->
+        <nav class="menu" aria-label="Navegação principal">
+            <ul class="menu-links">
+                <li class="link-desktop-e"><a href="index.html#sobre">Sobre o site</a></li>
+                <li class="link-desktop-d"><a href="parque.html" aria-current="page">O parque</a></li>
+            </ul>
+
+            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+                <img src="Midia/icone menu.png" alt="" class="menu-icon" aria-hidden="true">
+            </button>
+
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada" class="logo">
+
+            <div class="idiomas" role="group" aria-label="Seletor de idioma">
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('pt')" aria-label="Traduzir para Português" title="Português">
+                    <img src="Midia/Brasil.png" alt="Bandeira do Brasil">
+                </button>
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('en')" aria-label="Traduzir para Inglês" title="English">
+                    <img src="Midia/Eua.png" alt="Bandeira dos Estados Unidos" class="eua-img">
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Menu lateral (Desktop) -->
+    <aside class="menu-lateral" aria-label="Menu lateral">
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+                <li><a href="index.html#sobre">Sobre o site</a></li>
+                <li><a href="parque.html" aria-current="page">O parque</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-menu">
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada">
+        </div>
+
+        <button type="button" class="fechar-menu" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar" aria-hidden="true">
+        </button>
+    </aside>
+
+    <!-- Menu hambúrguer (Mobile) -->
+    <aside class="menu-mobile" aria-label="Menu mobile">
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+                <li><a href="index.html#sobre">Sobre o site</a></li>
+                <li><a href="parque.html" aria-current="page">O parque</a></li>
+            </ul>
+        </nav>
+
+        <button type="button" class="fechar-menu-lateral" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar-lateral" aria-hidden="true">
+        </button>
+    </aside>
+
+    <main id="parque" class="pagina-parque">
+        <section class="palco-parque" aria-label="Destaque visual do Parque Municipal Pedra Furada">
+            <div class="palco-parque-fundo" aria-hidden="true"></div>
+
+            <figure class="foto-parque-vitrine">
+                <div class="foto-parque-moldura">
+                    <img src="Midia/imagem pedraf 2.jpeg" alt="Vista noturna completa do arco natural do Parque Municipal Pedra Furada sob o céu estrelado em Venturosa (PE)">
+                </div>
+                <figcaption class="foto-parque-legenda">Arco natural da Pedra Furada sob o céu estrelado do Agreste pernambucano</figcaption>
+                <div class="vitrine-divisor" aria-hidden="true">
+                    <span class="vitrine-divisor-losango"></span>
+                </div>
+            </figure>
+        </section>
+
+        <div class="folha folha-esq folha-parque-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="">
+        </div>
+        <div class="folha folha-dir folha-parque-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="">
+        </div>
+
+        <section class="secao-como-chegar">
+            <span class="secao-etiqueta">O Parque • Localização e Acesso</span>
+            <h1>Como chegar ao Parque Pedra Furada?</h1>
+
+            <div class="como-chegar-texto">
+                <p>O Parque Municipal Pedra Furada está localizado na zona rural de Venturosa, no Agreste de Pernambuco, a aproximadamente 7 km do centro da cidade.</p>
+                <p>Para chegar ao parque, o visitante deve seguir pela rodovia PE-217, no sentido de Pesqueira. Após percorrer aproximadamente 3,8 km pela rodovia, deve entrar à direita e continuar por cerca de 3,4 km em estrada de terra até a entrada do parque.</p>
+            </div>
+
+            <div class="rota-resumo" aria-label="Resumo do trajeto">
+                <div class="rota-card">
+                    <span class="rota-valor">~7 km</span>
+                    <span class="rota-descricao">Do centro de Venturosa (zona rural)</span>
+                </div>
+                <div class="rota-card">
+                    <span class="rota-valor">~3,8 km</span>
+                    <span class="rota-descricao">Pela rodovia PE-217, sentido Pesqueira</span>
+                </div>
+                <div class="rota-card">
+                    <span class="rota-valor">~3,4 km</span>
+                    <span class="rota-descricao">À direita, em estrada de terra até o parque</span>
+                </div>
+            </div>
+
+            <div class="mapa-container">
+                <div class="mapa-moldura">
+                    <iframe
+                        class="mapa-iframe"
+                        src="https://maps.google.com/maps?q=-8.570368,-36.8262221+(Parque+Pedra+Furada)&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen
+                        title="Mapa de localização do Parque Municipal Pedra Furada em Venturosa (PE)">
+                    </iframe>
+                </div>
+
+                <div class="mapa-acoes">
+                    <a href="https://www.google.com/maps/place/Parque+Pedra+Furada/@-8.570368,-36.8262221,17z/data=!3m1!4b1!4m6!3m5!1s0x70789aadd2b4c99:0xeefdb5cefb13eb3!8m2!3d-8.570368!4d-36.8262221!16s%2Fg%2F11b8_glzzb?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mapa">
+                        <svg class="btn-mapa-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+                        </svg>
+                        Abrir localização no Google Maps
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-titulo">Parque Pedra Furada – Venturosa/PE</p>
+            <p class="rodape-creditos">Desenvolvido por Caio Vaz – Projeto de Atividade Extensionista.</p>
+            <span class="rodape-divisor" aria-hidden="true"></span>
+            <p class="rodape-direitos">&copy; 2026 – Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Container oculto do Google Translate -->
+    <div id="google_translate_element"></div>
+
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'pt' },
+                'google_translate_element'
+            );
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="Js/main.js" defer></script>
+</body>
+</html>
