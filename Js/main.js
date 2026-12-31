@@ -5,12 +5,12 @@ const fecharDesktop = document.querySelector('.fechar-menu');
 const menuMobile = document.querySelector('.menu-mobile');
 const fecharMobile = document.querySelector('.fechar-menu-lateral');
 
-/* Animação de entrada do cabeçalho */
-window.addEventListener('load', () => {
-    if (topo) {
+/* Animação imediata de entrada do cabeçalho (sem esperar iframes/scripts externos) */
+if (topo && !topo.classList.contains('aparecer')) {
+    requestAnimationFrame(() => {
         topo.classList.add('aparecer');
-    }
-});
+    });
+}
 
 /* Ocultar/exibir cabeçalho ao rolar a página */
 let ultimoScroll = 0;
@@ -25,7 +25,7 @@ window.addEventListener('scroll', () => {
         topo.classList.remove('esconder');
     }
     ultimoScroll = scrollAtual;
-});
+}, { passive: true });
 
 /* Controle dos menus (Desktop e Mobile) */
 if (botaoMenu) {
@@ -50,6 +50,15 @@ if (fecharMobile) {
     });
 }
 
+/* Fecha os menus automaticamente ao clicar em qualquer link de navegação */
+document.querySelectorAll('.menu-mobile a, .menu-lateral a').forEach((link) => {
+    link.addEventListener('click', () => {
+        menuMobile?.classList.remove('ativo');
+        menuLateral?.classList.remove('ativo');
+        botaoMenu?.setAttribute('aria-expanded', 'false');
+    });
+});
+
 /* Função para trocar o idioma via Google Translate */
 function trocarIdioma(lang) {
     const select = document.querySelector('select.goog-te-combo');
@@ -59,37 +68,25 @@ function trocarIdioma(lang) {
 }
 
 /* ==========================================================================
-   Transição Atmosférica entre Páginas (Dia <-> Noite)
+   Transição entre Páginas (Usa View Transitions nativas sem atraso;
+   aplica fallback rápido apenas se o navegador não suportar)
    ========================================================================== */
-const camadaTransicao = document.querySelector('.transicao-pagina');
+const suportaViewTransitionNativa =
+    'onpagereveal' in window && window.location.protocol.startsWith('http');
 
-if (camadaTransicao) {
-    const temaSalvo = sessionStorage.getItem('transicaoTema');
+window.addEventListener('pageshow', () => {
+    document.body.classList.remove('transicao-fallback');
+});
 
-    if (temaSalvo || camadaTransicao.classList.contains('ativa')) {
-        if (temaSalvo) {
-            camadaTransicao.classList.remove('transicao-dia', 'transicao-noite');
-            camadaTransicao.classList.add(temaSalvo === 'noite' ? 'transicao-noite' : 'transicao-dia', 'ativa');
-            sessionStorage.removeItem('transicaoTema');
-        }
-        document.body.classList.add('entrando-pagina');
+if (!suportaViewTransitionNativa) {
+    if (sessionStorage.getItem('portalEntrada')) {
+        sessionStorage.removeItem('portalEntrada');
+        document.body.classList.add('portal-fallback-entrada');
+        document.querySelector('main')?.addEventListener('animationend', () => {
+            document.body.classList.remove('portal-fallback-entrada');
+        }, { once: true });
     }
 
-    /* Revela a nova página com deslize suave ao carregar */
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            camadaTransicao.classList.remove('ativa');
-            document.body.classList.remove('entrando-pagina');
-        });
-    });
-
-    /* Garante que o botão Voltar do navegador não deixe a tela travada */
-    window.addEventListener('pageshow', () => {
-        camadaTransicao.classList.remove('ativa');
-        document.body.classList.remove('saindo-pagina', 'entrando-pagina');
-    });
-
-    /* Intercepta links internos entre páginas HTML */
     document.querySelectorAll('a[href]').forEach((link) => {
         link.addEventListener('click', (event) => {
             const href = link.getAttribute('href');
@@ -114,22 +111,12 @@ if (camadaTransicao) {
             }
 
             event.preventDefault();
-
-            const indoParaParque = destino.pathname.toLowerCase().includes('parque.html');
-            const tema = indoParaParque ? 'noite' : 'dia';
-
-            sessionStorage.setItem('transicaoTema', tema);
-            camadaTransicao.classList.remove('transicao-dia', 'transicao-noite');
-            camadaTransicao.classList.add(indoParaParque ? 'transicao-noite' : 'transicao-dia');
-
-            /* Força o reflow para animar o movimento do degradê e do conteúdo */
-            void camadaTransicao.offsetWidth;
-            document.body.classList.add('saindo-pagina');
-            camadaTransicao.classList.add('ativa');
+            sessionStorage.setItem('portalEntrada', '1');
+            document.body.classList.add('transicao-fallback');
 
             setTimeout(() => {
                 window.location.href = destino.href;
-            }, 460);
+            }, 180);
         });
     });
 }

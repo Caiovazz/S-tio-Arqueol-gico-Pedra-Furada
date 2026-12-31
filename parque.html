@@ -12,11 +12,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bungee+Inline&family=League+Gothic&family=Lora:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="prefetch" href="index.html">
 </head>
 <body>
-    <div class="transicao-pagina transicao-noite ativa" aria-hidden="true"></div>
 
-    <header class="topo">
+    <header class="topo aparecer">
         <!-- Navegação principal do site -->
         <nav class="menu" aria-label="Navegação principal">
             <ul class="menu-links">
@@ -79,8 +79,6 @@
 
     <main id="parque" class="pagina-parque">
         <section class="palco-parque" aria-label="Destaque visual do Parque Municipal Pedra Furada">
-            <div class="palco-parque-fundo" aria-hidden="true"></div>
-
             <figure class="foto-parque-vitrine">
                 <div class="foto-parque-moldura">
                     <img src="Midia/imagem pedraf 2.jpeg" alt="Vista noturna completa do arco natural do Parque Municipal Pedra Furada sob o céu estrelado em Venturosa (PE)">
@@ -145,6 +143,253 @@
                 </div>
             </div>
         </section>
+
+        <!-- Divisor ornamental entre seções -->
+        <div class="vitrine-divisor secao-divisor-geologia" aria-hidden="true">
+            <span class="vitrine-divisor-losango"></span>
+        </div>
+
+        <!-- Folhas decorativas intermediárias ao longo do dossiê geológico -->
+        <div class="folha folha-esq folha-geo-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="" loading="lazy">
+        </div>
+        <div class="folha folha-dir folha-geo-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="" loading="lazy">
+        </div>
+
+        <!-- ==============================================================
+             Grande Seção Geológica: Como surgiu a Pedra Furada?
+             ============================================================== -->
+        <section class="secao-geologia" aria-labelledby="titulo-geologia">
+            <!-- Abertura / Parte 1 -->
+            <article class="geo-abertura">
+                <span class="secao-etiqueta">Patrimônio Geológico • Origem e Evolução</span>
+                <h2 id="titulo-geologia" class="geo-titulo-principal">Como surgiu a Pedra Furada?</h2>
+
+                <nav class="geo-sumario" aria-label="Tópicos sobre a formação geológica">
+                    <a href="#erosao-diferencial">01. Erosão diferencial</a>
+                    <a href="#fraturas-pressao">02. Fraturas e pressão</a>
+                    <a href="#intemperismo">03. O intemperismo</a>
+                    <a href="#transformacao-continua">04. Evolução contínua</a>
+                </nav>
+
+                <div class="geo-texto">
+                    <p>A Pedra Furada é uma impressionante formação rochosa natural localizada em Venturosa, Pernambuco. Sua origem está relacionada a milhões de anos de transformações geológicas que modificaram lentamente a paisagem.</p>
+                    <p>A formação é composta principalmente por granito e apresenta uma grande abertura em seu centro, formando um arco rochoso. Segundo estudos geológicos, essa estrutura se desenvolveu pela combinação de processos naturais, como a erosão diferencial, o desgaste das rochas e a existência de fraturas em sua estrutura.</p>
+                </div>
+
+                <figure class="geo-foto-destaque">
+                    <div class="geo-moldura geo-moldura-destaque">
+                        <img src="Midia/imagem pedraf 4.jpg" alt="Raios de sol atravessando a grande abertura do arco granítico da Pedra Furada em Venturosa (PE)" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="geo-legenda">A grande abertura central no maciço granítico da Pedra Furada, esculpida ao longo de milhões de anos</figcaption>
+                </figure>
+            </article>
+
+            <!-- Linha do tempo dos processos geológicos -->
+            <div class="geo-trilha">
+
+                <!-- Parte 2: A ação da erosão diferencial -->
+                <article id="erosao-diferencial" class="geo-capitulo">
+                    <header class="geo-capitulo-topo">
+                        <span class="geo-numero" aria-hidden="true">01</span>
+                        <div>
+                            <span class="geo-subetiqueta">Processo Geológico</span>
+                            <h3>A ação da erosão diferencial</h3>
+                        </div>
+                    </header>
+
+                    <div class="geo-texto">
+                        <p>Um dos principais processos responsáveis pela formação da Pedra Furada foi a chamada erosão diferencial.</p>
+                        <p>Esse fenômeno acontece quando diferentes partes de uma rocha apresentam resistências distintas ao desgaste. Na Pedra Furada, existem variações na composição das rochas, incluindo materiais de origem diorítica, que contribuíram para que determinadas áreas fossem desgastadas de maneira diferente de outras.</p>
+                        <p>Ao longo de muito tempo, essa diferença de resistência ajudou a desenvolver a grande abertura que hoje caracteriza o arco rochoso.</p>
+                    </div>
+
+                    <div class="geo-galeria geo-galeria-erosao">
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 9.webp" alt="Vista panorâmica do arco da Pedra Furada iluminado pelo sol ao fim da tarde" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Silhueta do arco rochoso destacando a abertura esculpida na paisagem</figcaption>
+                        </figure>
+
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 11.jpeg" alt="Detalhe da base e das faixas de desgaste diferencial sob o arco da Pedra Furada" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Variações na estrutura da rocha evidenciando diferentes níveis de resistência ao desgaste</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <!-- Parte 3: As fraturas e o alívio de pressão -->
+                <article id="fraturas-pressao" class="geo-capitulo geo-capitulo-verde">
+                    <header class="geo-capitulo-topo">
+                        <span class="geo-numero" aria-hidden="true">02</span>
+                        <div>
+                            <span class="geo-subetiqueta">Estrutura Rochosa</span>
+                            <h3>As fraturas e o alívio de pressão</h3>
+                        </div>
+                    </header>
+
+                    <div class="geo-texto">
+                        <p>Outro fator importante foi a presença de fraturas naturais na rocha.</p>
+                        <p>Essas fraturas são aberturas que surgem na estrutura rochosa. O estudo aponta que parte delas pode ter sido formada pelo alívio de pressão, processo que ocorre quando as rochas deixam de suportar o peso e a pressão dos materiais que estavam sobre elas.</p>
+                        <p>Essas descontinuidades facilitaram a atuação dos processos erosivos, contribuindo para a transformação da estrutura ao longo do tempo.</p>
+                    </div>
+
+                    <div class="geo-galeria geo-galeria-fraturas">
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 10.png" alt="Registro aéreo com indicações das fraturas e descontinuidades no topo do arco da Pedra Furada" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Identificação de fraturas e descontinuidades ao longo da crista rochosa</figcaption>
+                        </figure>
+
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 13.jpeg" alt="Vista aproximada das grandes fendas e fraturas naturais no paredão do arco da Pedra Furada" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Planos de fratura naturais que favoreceram a atuação dos agentes erosivos</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+                <!-- Parte 4: O intemperismo: a ação do tempo sobre as rochas -->
+                <article id="intemperismo" class="geo-capitulo">
+                    <header class="geo-capitulo-topo">
+                        <span class="geo-numero" aria-hidden="true">03</span>
+                        <div>
+                            <span class="geo-subetiqueta">Clima Semiárido e Minerais</span>
+                            <h3>O intemperismo: a ação do tempo sobre as rochas</h3>
+                        </div>
+                    </header>
+
+                    <div class="geo-texto">
+                        <p>O intemperismo é o conjunto de processos naturais que provocam a decomposição e a desagregação das rochas.</p>
+                        <p>Na região da Pedra Furada, o clima semiárido favorece principalmente o intemperismo físico, relacionado às variações de temperatura, que provocam dilatação e contração dos materiais rochosos.</p>
+                    </div>
+
+                    <div class="geo-galeria geo-galeria-intemperismo">
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 7.jpeg" alt="Superfície interna inclinada do arco mostrando feições de desgaste físico na rocha" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Feições de desgaste na parede interna do arco sob o clima semiárido</figcaption>
+                        </figure>
+
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 6.jpeg" alt="Cavidades alveolares esculpidas na parte inferior do arco da Pedra Furada" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Cavidades e alvéolos formados pela desagregação gradual na face inferior da rocha</figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="geo-texto geo-texto-continuacao">
+                        <p>Também ocorre o intemperismo químico, que altera os minerais presentes nas rochas.</p>
+                        <p>Um exemplo observado na região é a chamada esfoliação esferoidal, conhecida popularmente como efeito &ldquo;casca de cebola&rdquo;, em que camadas externas da rocha se desprendem gradualmente.</p>
+                    </div>
+
+                    <figure class="geo-foto-unica">
+                        <div class="geo-moldura">
+                            <img src="Midia/imagem pedraf 12.png" alt="Registro em dois ângulos da esfoliação esferoidal (efeito casca de cebola) em blocos rochosos na região da Pedra Furada" loading="lazy" decoding="async">
+                        </div>
+                        <figcaption class="geo-legenda">Esfoliação esferoidal (&ldquo;efeito casca de cebola&rdquo;): desprendimento gradual das camadas externas da rocha</figcaption>
+                    </figure>
+                </article>
+
+                <!-- Parte 5: Uma formação que continua se transformando -->
+                <article id="transformacao-continua" class="geo-capitulo geo-capitulo-verde">
+                    <header class="geo-capitulo-topo">
+                        <span class="geo-numero" aria-hidden="true">04</span>
+                        <div>
+                            <span class="geo-subetiqueta">Dinâmica Natural Viva</span>
+                            <h3>Uma formação que continua se transformando</h3>
+                        </div>
+                    </header>
+
+                    <div class="geo-texto">
+                        <p>Mesmo depois de milhares ou milhões de anos de transformações, a Pedra Furada continua sendo modificada pelos processos naturais.</p>
+                        <p>A ação do clima, da água, das variações de temperatura e de outros agentes naturais provoca alterações graduais nas rochas, fazendo com que a paisagem continue evoluindo.</p>
+                        <p>Isso significa que a Pedra Furada não é uma estrutura completamente estática: ela faz parte de um ambiente geológico em constante transformação.</p>
+                    </div>
+
+                    <div class="geo-galeria geo-galeria-transformacao">
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 5.jpg" alt="Lua cheia nascendo no horizonte enquadrada pelo arco da Pedra Furada" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">O arco da Pedra Furada emoldurando o horizonte do Agreste em constante evolução</figcaption>
+                        </figure>
+
+                        <figure class="geo-item">
+                            <div class="geo-moldura">
+                                <img src="Midia/imagem pedraf 15.jpeg" alt="Paisagem viva moldada continuamente pelo clima e pelo tempo geológico" loading="lazy" decoding="async">
+                            </div>
+                            <figcaption class="geo-legenda">Paisagem viva moldada continuamente pelo clima e pelo tempo geológico</figcaption>
+                        </figure>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Bloco separado em destaque: Você sabia? -->
+            <aside class="geo-curiosidades" aria-labelledby="titulo-voce-sabia">
+                <div class="geo-curiosidades-topo">
+                    <span class="geo-curiosidades-etiqueta">Curiosidades Geológicas</span>
+                    <h3 id="titulo-voce-sabia">Você sabia?</h3>
+                </div>
+
+                <div class="geo-curiosidades-grid">
+                    <div class="curiosidade-card">
+                        <span class="curiosidade-destaque" aria-hidden="true">~220 km²</span>
+                        <h4>Batólito de Alagoinha</h4>
+                        <p>A Pedra Furada faz parte de uma grande estrutura geológica cuja área aflorante é de aproximadamente 220 km².</p>
+                    </div>
+
+                    <div class="curiosidade-card">
+                        <span class="curiosidade-destaque" aria-hidden="true">~700 m</span>
+                        <h4>Aproximadamente 700 metros</h4>
+                        <p>Altitude indicada pelo estudo para a estrutura em arco.</p>
+                    </div>
+
+                    <div class="curiosidade-card">
+                        <span class="curiosidade-destaque" aria-hidden="true">Granito</span>
+                        <h4>Rochas graníticas</h4>
+                        <p>A formação é um grande afloramento granítico, com presença de outros materiais rochosos, como enclaves dioríticos.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Referência científica da seção -->
+            <aside class="geo-referencia" aria-labelledby="titulo-referencia">
+                <div class="geo-referencia-topo">
+                    <svg class="geo-referencia-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                    </svg>
+                    <h3 id="titulo-referencia">Referência científica</h3>
+                </div>
+                <p class="geo-referencia-intro">O conteúdo desta seção foi elaborado com base no estudo:</p>
+                <blockquote class="geo-referencia-citacao">
+                    ARRUDA, Ítalo Rodrigo Paulino de et al. <em>Geodiversidade em Venturosa: um estudo de caso no Parque da Pedra Furada – Pernambuco.</em> II Congresso Internacional da Diversidade do Semiárido (CONIDIS).
+                </blockquote>
+                <a href="https://editorarealize.com.br/artigo/visualizar/33551" target="_blank" rel="noopener noreferrer" class="geo-referencia-link">
+                    Acessar artigo científico completo
+                    <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                    </svg>
+                </a>
+            </aside>
+        </section>
+
+        <!-- Folhas decorativas finais acompanhando o encerramento da página -->
+        <div class="folha folha-esq folha-geo-fim-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="" loading="lazy">
+        </div>
+        <div class="folha folha-dir folha-geo-fim-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="" loading="lazy">
+        </div>
     </main>
 
     <footer class="rodape">
@@ -167,7 +412,7 @@
             );
         }
     </script>
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
     <script src="Js/main.js" defer></script>
 </body>
 </html>

@@ -21,148 +21,153 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: var(--cor-fundo);
 }
 
 /* ==========================================================================
-   Transição Atmosférica entre Páginas (Dia <-> Noite com Movimento)
+   Transição Cinematográfica "Portal da Pedra Furada" (60fps / Zero Atraso)
    ========================================================================== */
-.transicao-pagina {
-    position: fixed;
-    inset: 0;
-    z-index: 9999999;
-    pointer-events: none;
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition {
+    background-color: #071923;
+}
+
+::view-transition-image-pair(root) {
+    isolation: auto;
+}
+
+::view-transition-old(root) {
+    mix-blend-mode: normal;
+    z-index: 1;
+    animation: portalRecuo 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+    mix-blend-mode: normal;
+    z-index: 2;
+    animation: portalAbertura 0.74s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Mantém a barra superior firme e contínua acima do portal */
+.topo {
+    view-transition-name: topo-principal;
+}
+
+::view-transition-group(topo-principal) {
+    z-index: 10;
+}
+
+::view-transition-old(topo-principal),
+::view-transition-new(topo-principal) {
+    animation-duration: 0.28s;
+}
+
+@keyframes portalRecuo {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0.24;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes portalAbertura {
+    from {
+        clip-path: circle(0% at 50% 36%);
+        transform: scale(1.045);
+    }
+    to {
+        clip-path: circle(145% at 50% 36%);
+        transform: scale(1);
+    }
+}
+
+/* Coreografia orgânica das folhas e blocos ao entrar na página */
+.folha-esq {
+    animation: brisaFolhaEsq 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.folha-dir {
+    animation: brisaFolhaDir 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.foto-parque-vitrine,
+.bloco-1 {
+    animation: surgirBloco 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.secao-como-chegar,
+.bloco-teste {
+    animation: surgirBloco 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+@keyframes brisaFolhaEsq {
+    from {
+        opacity: 0;
+        translate: -32px 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes brisaFolhaDir {
+    from {
+        opacity: 0;
+        translate: 32px 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes surgirBloco {
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Fallback com o mesmo efeito de abertura em portal para outros navegadores */
+body.portal-fallback-entrada main {
+    animation: portalAbertura 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+body.transicao-fallback {
     opacity: 0;
-    overflow: hidden;
-    transform: translateY(24px) scale(1.03);
-    transition:
-        opacity 0.48s cubic-bezier(0.4, 0, 0.2, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.transicao-pagina.ativa {
-    opacity: 1;
-    pointer-events: all;
-    transform: translateY(0) scale(1);
-}
-
-/* Brilho móvel do horizonte (pôr do sol / nascer do sol) */
-.transicao-pagina::before {
-    content: "";
-    position: absolute;
-    left: -15%;
-    width: 130%;
-    height: 65%;
-    border-radius: 50%;
-    pointer-events: none;
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-}
-
-/* Anoitecer (Início -> O Parque) */
-.transicao-noite {
-    background: linear-gradient(
-        180deg,
-        #06111d 0%,
-        #0d2430 50%,
-        #014124 86%,
-        #3a261b 100%
-    );
-}
-
-.transicao-noite::before {
-    bottom: -25%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(198, 103, 47, 0.42) 0%,
-        rgba(198, 103, 47, 0.14) 45%,
-        transparent 72%
-    );
-    transform: translateY(-35px) scale(1.08);
-    opacity: 0.9;
-}
-
-.transicao-noite.ativa::before {
-    transform: translateY(45px) scale(0.95);
-    opacity: 0.35;
-}
-
-/* Poeira estelar sutil em movimento no anoitecer */
-.transicao-noite::after {
-    content: "";
-    position: absolute;
-    inset: -20px 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(1.5px 1.5px at 14% 22%, rgba(254, 228, 213, 0.75), transparent),
-        radial-gradient(1px 1px at 28% 42%, rgba(255, 255, 255, 0.65), transparent),
-        radial-gradient(1.8px 1.8px at 44% 18%, rgba(254, 228, 213, 0.8), transparent),
-        radial-gradient(1px 1px at 62% 34%, rgba(255, 255, 255, 0.7), transparent),
-        radial-gradient(1.5px 1.5px at 78% 20%, rgba(254, 228, 213, 0.75), transparent),
-        radial-gradient(1.2px 1.2px at 88% 46%, rgba(255, 255, 255, 0.6), transparent),
-        radial-gradient(1px 1px at 36% 62%, rgba(254, 228, 213, 0.5), transparent),
-        radial-gradient(1.4px 1.4px at 70% 58%, rgba(255, 255, 255, 0.55), transparent);
-    opacity: 0;
-    transform: translateY(22px);
-    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-}
-
-.transicao-noite.ativa::after {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Amanhecer (O Parque -> Início) */
-.transicao-dia {
-    background: linear-gradient(
-        180deg,
-        #e6b392 0%,
-        #FEE4D5 58%,
-        #fff5ee 100%
-    );
-}
-
-.transicao-dia::before {
-    bottom: -20%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(255, 245, 232, 0.9) 0%,
-        rgba(244, 188, 146, 0.45) 48%,
-        transparent 75%
-    );
-    transform: translateY(55px) scale(0.92);
-    opacity: 0.4;
-}
-
-.transicao-dia.ativa::before {
-    transform: translateY(-25px) scale(1.08);
-    opacity: 1;
-}
-
-/* Movimento coordenado do conteúdo principal na saída e entrada */
-main {
-    transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.45s ease;
-}
-
-body.saindo-pagina main {
-    transform: translateY(-18px) scale(0.985);
-    opacity: 0.35;
-}
-
-body.entrando-pagina main {
-    transform: translateY(20px);
-    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .transicao-pagina,
-    .transicao-pagina::before,
-    .transicao-pagina::after,
-    main {
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    .folha-esq,
+    .folha-dir,
+    .foto-parque-vitrine,
+    .secao-como-chegar,
+    .bloco-1,
+    .bloco-teste,
+    body.portal-fallback-entrada main,
+    body.transicao-fallback {
+        animation: none;
         transition: none;
-        transform: none;
     }
 }
 
@@ -622,32 +627,16 @@ main {
     width: 100%;
     padding: 185px 24px 20px;
     overflow: hidden;
-}
-
-.palco-parque-fundo {
-    position: absolute;
-    inset: 0 0 18% 0;
-    background-image: url('../Midia/imagem pedraf 2.jpeg');
-    background-size: cover;
-    background-position: center top;
-    filter: blur(28px) brightness(0.6) saturate(1.15);
-    transform: scale(1.12);
-    z-index: 0;
-}
-
-.palco-parque::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(
-        to bottom,
-        rgba(1, 35, 19, 0.54) 0%,
-        rgba(10, 26, 36, 0.28) 38%,
-        rgba(254, 228, 213, 0.88) 72%,
-        var(--cor-fundo) 84%
-    );
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 28%, rgba(20, 62, 84, 0.55) 0%, transparent 72%),
+        linear-gradient(
+            to bottom,
+            #071923 0%,
+            #0f2d3c 30%,
+            #26433a 54%,
+            rgba(254, 228, 213, 0.92) 76%,
+            var(--cor-fundo) 88%
+        );
 }
 
 .foto-parque-vitrine {
@@ -915,6 +904,512 @@ main {
 }
 
 /* ==========================================================================
+   Grande Seção Geológica: "Como surgiu a Pedra Furada?"
+   ========================================================================== */
+.secao-divisor-geologia {
+    max-width: 340px;
+    margin: 56px auto 44px;
+}
+
+.folha-geo-esq img {
+    width: 185px;
+    transform: translateY(340px);
+    opacity: 0.84;
+}
+
+.folha-geo-dir img {
+    width: 190px;
+    transform: translateY(960px);
+    opacity: 0.84;
+}
+
+.folha-geo-fim-esq img {
+    width: 180px;
+    transform: translateY(-620px);
+    opacity: 0.82;
+}
+
+.folha-geo-fim-dir img {
+    width: 185px;
+    transform: translateY(-280px);
+    opacity: 0.82;
+}
+
+.secao-geologia {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+/* Bloco de abertura (Parte 1) */
+.geo-abertura {
+    padding: 54px 56px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.9) 0%, rgba(254, 236, 224, 0.82) 100%);
+    border-top: 6px solid var(--cor-verde-menu);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(58, 38, 27, 0.1);
+    text-align: center;
+}
+
+.geo-titulo-principal {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+    line-height: 1.18;
+    letter-spacing: 0.9px;
+    color: var(--cor-verde-menu);
+    margin-bottom: 24px;
+}
+
+.geo-titulo-principal::after {
+    content: "";
+    display: block;
+    width: 92px;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 2px;
+    background-color: var(--cor-terracota-mobile);
+}
+
+/* Sumário rápido dos 4 capítulos geológicos */
+.geo-sumario {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 30px;
+}
+
+.geo-sumario a {
+    font-family: var(--fonte-corpo);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.07);
+    border: 1px solid rgba(1, 65, 36, 0.2);
+    padding: 7px 15px;
+    border-radius: 999px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.geo-sumario a:hover {
+    background-color: var(--cor-verde-menu);
+    border-color: var(--cor-verde-menu);
+    color: var(--cor-fundo);
+    transform: translateY(-2px);
+}
+
+.geo-abertura .geo-texto {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.geo-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.geo-texto p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.02rem, 1.32vw, 1.16rem);
+    line-height: 1.88;
+    color: var(--cor-texto-escuro);
+}
+
+.geo-texto-continuacao {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px dashed rgba(198, 103, 47, 0.35);
+}
+
+/* Foto grande em destaque da Parte 1 */
+.geo-foto-destaque {
+    max-width: 720px;
+    margin: 36px auto 0;
+}
+
+/* Moldura padrão das fotografias geológicas */
+.geo-moldura {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #231812;
+    border: 2px solid rgba(198, 103, 47, 0.36);
+    box-shadow:
+        0 14px 32px rgba(58, 38, 27, 0.15),
+        0 0 0 5px rgba(1, 65, 36, 0.07);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.geo-moldura:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 38px rgba(58, 38, 27, 0.22),
+        0 0 0 5px rgba(198, 103, 47, 0.16);
+}
+
+.geo-moldura-destaque {
+    border-radius: 14px;
+    border-width: 2px;
+    box-shadow:
+        0 18px 42px rgba(58, 38, 27, 0.2),
+        0 0 0 7px rgba(1, 65, 36, 0.09);
+}
+
+.geo-moldura img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.geo-legenda {
+    margin-top: 11px;
+    font-family: var(--fonte-corpo);
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(58, 38, 27, 0.8);
+    text-align: center;
+}
+
+/* Trilha vertical conectando os 4 capítulos */
+.geo-trilha {
+    position: relative;
+    margin-top: 40px;
+    padding-left: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+}
+
+.geo-trilha::before {
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: 11px;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(
+        to bottom,
+        var(--cor-terracota-mobile) 0%,
+        var(--cor-verde-menu) 50%,
+        var(--cor-terracota-mobile) 100%
+    );
+    opacity: 0.45;
+}
+
+/* Card de cada capítulo geológico */
+.geo-capitulo {
+    position: relative;
+    scroll-margin-top: 32px;
+    padding: 44px 48px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.88) 0%, rgba(254, 238, 226, 0.78) 100%);
+    border-left: 5px solid var(--cor-terracota-mobile);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(58, 38, 27, 0.08);
+}
+
+.geo-capitulo::before {
+    content: "";
+    position: absolute;
+    top: 52px;
+    left: -32px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--cor-terracota-mobile);
+    border: 3px solid var(--cor-fundo);
+    box-shadow: 0 0 0 2px var(--cor-terracota-mobile);
+}
+
+.geo-capitulo-verde {
+    border-left-color: var(--cor-verde-menu);
+}
+
+.geo-capitulo-verde::before {
+    background-color: var(--cor-verde-menu);
+    box-shadow: 0 0 0 2px var(--cor-verde-menu);
+}
+
+.geo-capitulo-topo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(58, 38, 27, 0.12);
+}
+
+.geo-numero {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-menu);
+    font-size: 1.55rem;
+    letter-spacing: 1px;
+    color: var(--cor-fundo);
+    background-color: var(--cor-terracota-mobile);
+    box-shadow: 0 6px 16px rgba(198, 103, 47, 0.25);
+}
+
+.geo-capitulo-verde .geo-numero {
+    background-color: var(--cor-verde-menu);
+    box-shadow: 0 6px 16px rgba(1, 65, 36, 0.22);
+}
+
+.geo-subetiqueta {
+    display: block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--cor-terracota-mobile);
+    margin-bottom: 3px;
+}
+
+.geo-capitulo-verde .geo-subetiqueta {
+    color: var(--cor-verde-menu);
+}
+
+.geo-capitulo h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+    line-height: 1.22;
+    letter-spacing: 0.6px;
+    color: var(--cor-verde-menu);
+}
+
+.geo-capitulo-verde h3 {
+    color: var(--cor-terracota-mobile);
+}
+
+/* Galerias duplas calibradas pela proporção real das fotos (zero corte!) */
+.geo-galeria {
+    display: grid;
+    gap: 22px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* Parte 2: imagem 9 (1:1) + imagem 7 (16:9) -> mesma altura exata sem cortar */
+.geo-galeria-erosao {
+    grid-template-columns: 1fr 1.77fr;
+}
+
+/* Parte 3: imagem 10 (3:4 retrato com setas científicas) + imagem 11 (4:3) -> mesma altura sem cortar setas */
+.geo-galeria-fraturas {
+    grid-template-columns: 0.76fr 1.35fr;
+}
+
+/* Parte 4 (meio): imagem 7 (16:9) + imagem 6 (16:9) */
+.geo-galeria-intemperismo {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* Parte 5: imagem 5 (3:2) + imagem 9 (1:1) -> mesma altura exata sem cortar */
+.geo-galeria-transformacao {
+    grid-template-columns: 1.5fr 1fr;
+}
+
+.geo-item {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Foto individual em destaque (Parte 4 - imagem 12 "casca de cebola") */
+.geo-foto-unica {
+    max-width: 720px;
+    margin: 28px auto 0;
+}
+
+/* Bloco separado de curiosidades: "Você sabia?" */
+.geo-curiosidades {
+    margin-top: 52px;
+    padding: 46px 44px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #014124 0%, #02331c 62%, #092619 100%);
+    border-top: 5px solid var(--cor-terracota-mobile);
+    box-shadow: 0 18px 42px rgba(1, 35, 19, 0.22);
+    color: var(--cor-fundo);
+}
+
+.geo-curiosidades-topo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.geo-curiosidades-etiqueta {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--cor-fundo);
+    background-color: rgba(198, 103, 47, 0.28);
+    border: 1px solid rgba(198, 103, 47, 0.55);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.geo-curiosidades h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    letter-spacing: 1px;
+    color: var(--cor-fundo);
+}
+
+.geo-curiosidades h3::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 3px;
+    margin: 14px auto 0;
+    border-radius: 2px;
+    background-color: var(--cor-terracota-mobile);
+}
+
+.geo-curiosidades-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.curiosidade-card {
+    background-color: rgba(254, 228, 213, 0.08);
+    border: 1px solid rgba(254, 228, 213, 0.18);
+    border-radius: 12px;
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.curiosidade-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(254, 228, 213, 0.13);
+    border-color: rgba(198, 103, 47, 0.65);
+}
+
+.curiosidade-destaque {
+    font-family: var(--fonte-menu);
+    font-size: 1.5rem;
+    letter-spacing: 0.8px;
+    color: #f39a63;
+}
+
+.curiosidade-card h4 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: 0.5px;
+    color: var(--cor-texto-claro);
+}
+
+.curiosidade-card p {
+    font-family: var(--fonte-corpo);
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: rgba(254, 228, 213, 0.9);
+}
+
+/* Bloco acadêmico de Referência Científica */
+.geo-referencia {
+    margin-top: 28px;
+    padding: 28px 34px;
+    border-radius: 12px;
+    background-color: rgba(255, 251, 247, 0.78);
+    border: 1px solid rgba(1, 65, 36, 0.18);
+    border-left: 5px solid var(--cor-verde-menu);
+    box-shadow: 0 8px 22px rgba(58, 38, 27, 0.06);
+}
+
+.geo-referencia-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.geo-referencia-icone {
+    width: 22px;
+    height: 22px;
+    color: var(--cor-terracota-mobile);
+    flex-shrink: 0;
+}
+
+.geo-referencia h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.35rem;
+    letter-spacing: 0.6px;
+    color: var(--cor-verde-menu);
+}
+
+.geo-referencia-intro {
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    color: rgba(58, 38, 27, 0.82);
+    margin-bottom: 10px;
+}
+
+.geo-referencia-citacao {
+    font-family: var(--fonte-corpo);
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--cor-texto-escuro);
+    padding-left: 16px;
+    border-left: 2px solid rgba(198, 103, 47, 0.5);
+}
+
+.geo-referencia-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 9px 18px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.08);
+    border: 1px solid rgba(1, 65, 36, 0.28);
+    border-radius: 999px;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.geo-referencia-link:hover {
+    background-color: var(--cor-terracota-mobile);
+    border-color: var(--cor-terracota-mobile);
+    color: var(--cor-fundo);
+    transform: translateY(-2px);
+}
+
+.geo-referencia-link-icone {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
    Rodapé Institucional
    ========================================================================== */
 .rodape {
@@ -971,25 +1466,29 @@ main {
 @media (max-width: 768px) {
     html,
     body {
+        overflow-x: clip;
         overflow-y: auto;
         height: auto;
         position: relative;
     }
 
+    .topo {
+        height: 88px;
+        padding: 8px 14px;
+    }
+
+    .topo.aparecer {
+        transform: translateY(8px);
+    }
+
     .menu {
-        justify-content: flex-start;
+        width: 100%;
+        justify-content: flex-end;
         gap: 10px;
-        padding: 10px;
+        padding: 0 8px;
     }
 
-    .menu-links {
-        display: flex;
-        justify-content: flex-start;
-        padding-left: 200px;
-        margin: 0;
-        transform: translateY(-5px);
-    }
-
+    .menu-links,
     .link-desktop-e,
     .link-desktop-d,
     .menu-lateral {
@@ -997,51 +1496,77 @@ main {
     }
 
     .logo {
-        height: 120px;
+        height: 112px;
         width: auto;
-        max-width: 70%;
+        max-width: 52%;
         object-fit: contain;
-        left: 24%;
+        left: 50%;
         right: auto;
-        transform: translateY(-5px);
+        transform: translate(-50%, 2px);
+    }
+
+    .menu-botao {
+        top: 18px;
+        left: 20px;
+        margin-top: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .menu-botao:hover {
+        transform: scale(1.15);
+    }
+
+    .menu-icon {
+        width: 42px;
+        height: 42px;
+        transform: translateY(0);
+    }
+
+    .idiomas {
+        gap: 6px;
+        margin-left: auto;
     }
 
     .idiomas img {
-        width: 29px;
-        left: -7px;
-        margin: auto;
-        transform: translateY(-6px);
+        width: 30px;
+        left: 0;
+        margin: 0;
+        transform: none;
     }
 
     .folha img {
-        width: 100px;
+        width: 88px;
     }
 
-    .folha-dir {
+    .folha-dir img {
         right: 0;
-        transform: translateY(80px);
+        transform: translateY(-52px);
     }
 
-    .folha-esq {
+    .folha-esq img {
         left: 0;
     }
 
     .folha-meio-esq img,
     .folha-meio-dir img {
-        width: 85px;
-        opacity: 0.55;
+        width: 78px;
+        opacity: 0.5;
     }
 
     .folha-meio-esq img {
-        transform: translateY(260px);
+        transform: translateY(230px);
     }
 
     .folha-meio-dir img {
-        transform: translateY(210px);
+        transform: translateY(180px);
     }
 
     .bloco-1 {
-        padding: 96px 24px 40px;
+        padding: 68px 20px 36px;
+    }
+
+    .bloco-1 h1 {
+        font-size: clamp(1.65rem, 6.2vw, 2.2rem);
     }
 
     .bloco-1 h1::after {
@@ -1050,12 +1575,12 @@ main {
     }
 
     .bloco-teste {
-        margin: 8px 20px 48px;
-        padding: 30px 24px;
+        margin: 8px 16px 44px;
+        padding: 28px 20px;
     }
 
     .video-passado-container {
-        margin-top: 24px;
+        margin-top: 22px;
     }
 
     .video-moldura {
@@ -1065,17 +1590,25 @@ main {
             0 0 0 4px rgba(1, 65, 36, 0.08);
     }
 
+    .video-legenda {
+        font-size: 0.84rem;
+    }
+
     .rodape {
-        padding: 36px 20px 28px;
+        padding: 34px 18px 28px;
         margin-top: 32px;
     }
 
     .pagina-parque {
-        padding: 0 0 48px;
+        padding: 0 0 44px;
     }
 
     .palco-parque {
-        padding: 135px 18px 14px;
+        padding: 122px 14px 14px;
+    }
+
+    .foto-parque-vitrine {
+        width: 100%;
     }
 
     .foto-parque-moldura {
@@ -1087,36 +1620,55 @@ main {
     }
 
     .foto-parque-legenda {
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         margin-top: 4px;
+        padding: 0 8px;
     }
 
     .vitrine-divisor {
-        max-width: 200px;
+        max-width: 190px;
         margin: 14px auto 4px;
     }
 
     .folha-parque-esq img,
     .folha-parque-dir img {
-        width: 85px;
-        opacity: 0.5;
+        width: 78px;
+        opacity: 0.45;
     }
 
     .secao-como-chegar {
         width: auto;
-        margin: 12px 18px 0;
-        padding: 32px 22px;
+        margin: 10px 16px 0;
+        padding: 28px 20px;
+    }
+
+    .secao-como-chegar h1 {
+        font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+        margin-bottom: 20px;
+    }
+
+    .secao-como-chegar h1::after {
+        width: 64px;
+        margin-top: 14px;
     }
 
     .rota-resumo {
         grid-template-columns: 1fr;
         gap: 12px;
+        margin-top: 24px;
+        padding-top: 20px;
+    }
+
+    .rota-card {
+        padding: 16px 14px;
+    }
+
+    .mapa-container {
         margin-top: 26px;
-        padding-top: 22px;
     }
 
     .mapa-moldura {
-        height: 270px;
+        height: 260px;
         border-radius: 10px;
         box-shadow:
             0 10px 24px rgba(58, 38, 27, 0.14),
@@ -1126,18 +1678,138 @@ main {
     .btn-mapa {
         width: 100%;
         justify-content: center;
-        font-size: 1.05rem;
-        padding: 13px 20px;
+        text-align: center;
+        font-size: 1.02rem;
+        padding: 13px 18px;
     }
 
-    .menu-botao {
-        left: 60px;
-        margin-top: -7px;
-        transition: transform 0.2s ease;
+    /* Seção Geológica no Mobile */
+    .secao-divisor-geologia {
+        max-width: 200px;
+        margin: 38px auto 28px;
     }
 
-    .menu-botao:hover {
-        transform: scale(1.2);
+    .folha-geo-esq img,
+    .folha-geo-dir img,
+    .folha-geo-fim-esq img,
+    .folha-geo-fim-dir img {
+        width: 74px;
+        opacity: 0.4;
+    }
+
+    .folha-geo-esq img {
+        transform: translateY(260px);
+    }
+
+    .folha-geo-dir img {
+        transform: translateY(720px);
+    }
+
+    .folha-geo-fim-esq img {
+        transform: translateY(-420px);
+    }
+
+    .folha-geo-fim-dir img {
+        transform: translateY(-190px);
+    }
+
+    .secao-geologia {
+        width: auto;
+        margin: 0 16px;
+    }
+
+    .geo-abertura {
+        padding: 32px 20px;
+    }
+
+    .geo-titulo-principal {
+        font-size: clamp(1.7rem, 6.4vw, 2.3rem);
+    }
+
+    .geo-titulo-principal::after {
+        width: 68px;
+        margin-top: 14px;
+    }
+
+    .geo-sumario {
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+
+    .geo-sumario a {
+        font-size: 0.82rem;
+        padding: 6px 12px;
+    }
+
+    .geo-foto-destaque {
+        margin-top: 26px;
+    }
+
+    .geo-trilha {
+        margin-top: 26px;
+        padding-left: 0;
+        gap: 26px;
+    }
+
+    .geo-trilha::before,
+    .geo-capitulo::before {
+        display: none;
+    }
+
+    .geo-capitulo {
+        padding: 28px 20px;
+    }
+
+    .geo-capitulo-topo {
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+    }
+
+    .geo-numero {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        font-size: 1.3rem;
+    }
+
+    .geo-galeria,
+    .geo-galeria-erosao,
+    .geo-galeria-fraturas,
+    .geo-galeria-intemperismo,
+    .geo-galeria-transformacao {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 24px;
+    }
+
+    .geo-legenda {
+        font-size: 0.84rem;
+    }
+
+    .geo-curiosidades {
+        margin-top: 34px;
+        padding: 32px 20px;
+    }
+
+    .geo-curiosidades-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .curiosidade-card {
+        padding: 20px 18px;
+    }
+
+    .geo-referencia {
+        margin-top: 20px;
+        padding: 22px 18px;
+    }
+
+    .geo-referencia-citacao {
+        font-size: 0.9rem;
+        padding-left: 12px;
     }
 
     /* Menu Mobile */
@@ -1147,17 +1819,18 @@ main {
         inset: 0;
         width: 100%;
         height: 100vh;
+        height: 100dvh;
         z-index: 99999;
         background-color: var(--cor-terracota-mobile);
 
         /* Logo decorativo */
         background-image: url('../Midia/logo.PNG');
         background-repeat: no-repeat;
-        background-size: 60%;
-        background-position: -30px 0;
+        background-size: 58%;
+        background-position: -24px 8px;
 
         transform: translateY(-100%);
-        transition: transform 0.8s ease;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .menu-mobile.ativo {
@@ -1166,8 +1839,10 @@ main {
 
     .menu-mobile ul {
         list-style: none;
-        margin-top: 170px;
-        gap: 20px;
+        margin-top: 160px;
+        max-height: calc(100dvh - 180px);
+        padding-bottom: 24px;
+        gap: 16px;
         font-family: var(--fonte-menu);
         font-weight: 400;
         font-style: normal;
@@ -1175,10 +1850,11 @@ main {
     }
 
     .menu-mobile a {
+        display: inline-block;
         text-decoration: none;
-        margin-left: 30px;
+        margin-left: 28px;
         font-size: 25px;
-        line-height: 3;
+        line-height: 2.6;
         letter-spacing: 1px;
         word-spacing: 1px;
         color: var(--cor-texto-mobile);
@@ -1191,18 +1867,86 @@ main {
         background: transparent;
         border: none;
         position: fixed;
-        right: 30px;
-        top: 60px;
+        right: 24px;
+        top: 48px;
         cursor: pointer;
     }
 
     .icon-fechar-lateral {
-        width: 40px;
+        width: 36px;
         height: auto;
         transition: transform 0.4s ease;
     }
 
     .icon-fechar-lateral:hover {
         transform: rotate(200deg);
+    }
+
+    @keyframes portalAbertura {
+        from {
+            clip-path: circle(0% at 50% 28%);
+            transform: scale(1.03);
+        }
+        to {
+            clip-path: circle(150% at 50% 28%);
+            transform: scale(1);
+        }
+    }
+}
+
+/* Ajustes extras para telas bem compactas (<= 420px) */
+@media (max-width: 420px) {
+    .logo {
+        height: 96px;
+    }
+
+    .menu-botao {
+        left: 14px;
+    }
+
+    .menu-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .idiomas img {
+        width: 26px;
+    }
+
+    .folha img,
+    .folha-meio-esq img,
+    .folha-meio-dir img,
+    .folha-parque-esq img,
+    .folha-parque-dir img,
+    .folha-geo-esq img,
+    .folha-geo-dir img,
+    .folha-geo-fim-esq img,
+    .folha-geo-fim-dir img {
+        width: 64px;
+        opacity: 0.4;
+    }
+
+    .secao-etiqueta {
+        font-size: 0.74rem;
+        letter-spacing: 1px;
+        padding: 5px 11px;
+    }
+
+    .bloco-teste,
+    .secao-como-chegar,
+    .geo-abertura,
+    .geo-capitulo {
+        padding: 24px 16px;
+    }
+
+    .bloco-teste,
+    .secao-como-chegar,
+    .secao-geologia {
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    .mapa-moldura {
+        height: 230px;
     }
 }
