@@ -201,8 +201,9 @@ body.transicao-fallback {
     opacity: 1;
 }
 
-.topo.esconder {
-    transform: translateY(-100%);
+.topo.esconder,
+.topo.aparecer.esconder {
+    transform: translateY(-150%);
 }
 
 .menu {
@@ -2605,19 +2606,35 @@ main {
     }
 
     .topo {
-        height: 88px;
-        padding: 8px 14px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 68px;
+        padding: 0;
+        z-index: 900;
+        background-size: 106% 245%;
+        background-position: center 47%;
     }
 
     .topo.aparecer {
-        transform: translateY(8px);
+        transform: translateY(4px);
+    }
+
+    .topo.esconder,
+    .topo.aparecer.esconder {
+        transform: translateY(-150%);
     }
 
     .menu {
+        position: relative;
         width: 100%;
-        justify-content: flex-end;
-        gap: 10px;
-        padding: 0 8px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 0 17%;
     }
 
     .menu-links,
@@ -2628,40 +2645,67 @@ main {
     }
 
     .logo {
-        height: 112px;
-        width: auto;
-        max-width: 52%;
-        object-fit: contain;
+        position: absolute;
         left: 50%;
+        top: 50%;
         right: auto;
-        transform: translate(-50%, 2px);
+        height: 98px;
+        width: auto;
+        max-width: 42%;
+        object-fit: contain;
+        transform: translate(-50%, -47%);
+        pointer-events: none;
     }
 
     .menu-botao {
-        top: 18px;
-        left: 20px;
-        margin-top: 0;
+        position: relative;
+        top: auto;
+        left: auto;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin: 0;
+        flex-shrink: 0;
         transition: transform 0.2s ease;
     }
 
     .menu-botao:hover {
-        transform: scale(1.15);
+        transform: scale(1.12);
     }
 
     .menu-icon {
-        width: 42px;
-        height: 42px;
-        transform: translateY(0);
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        transform: none;
     }
 
     .idiomas {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         gap: 6px;
         margin-left: auto;
     }
 
+    .btn-idioma {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+    }
+
     .idiomas img {
-        width: 30px;
-        left: 0;
+        position: static;
+        width: 26px;
+        height: 20px;
+        object-fit: contain;
+        left: auto;
         margin: 0;
         transform: none;
     }
@@ -2736,7 +2780,7 @@ main {
     }
 
     .palco-parque {
-        padding: 122px 14px 14px;
+        padding: 102px 14px 14px;
     }
 
     .foto-parque-vitrine {
@@ -3177,9 +3221,11 @@ main {
         justify-content: center;
         background: transparent;
         border: none;
+        padding: 8px;
         position: fixed;
-        right: 24px;
-        top: 48px;
+        right: 20px;
+        top: 38px;
+        z-index: 2;
         cursor: pointer;
     }
 
@@ -3207,21 +3253,36 @@ main {
 
 /* Ajustes extras para telas bem compactas (<= 420px) */
 @media (max-width: 420px) {
+    .topo {
+        height: 62px;
+    }
+
+    .menu {
+        padding: 0 15.5%;
+    }
+
     .logo {
-        height: 96px;
+        height: 86px;
+        max-width: 40%;
     }
 
     .menu-botao {
-        left: 14px;
+        width: 34px;
+        height: 34px;
     }
 
     .menu-icon {
-        width: 38px;
-        height: 38px;
+        width: 28px;
+        height: 28px;
+    }
+
+    .idiomas {
+        gap: 5px;
     }
 
     .idiomas img {
-        width: 26px;
+        width: 23px;
+        height: 18px;
     }
 
     .folha img,

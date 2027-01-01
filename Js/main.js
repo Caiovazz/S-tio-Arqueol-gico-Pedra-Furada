@@ -18,10 +18,12 @@ let ultimoScroll = 0;
 window.addEventListener('scroll', () => {
     if (!topo) return;
 
-    const scrollAtual = window.scrollY;
-    if (scrollAtual > ultimoScroll && scrollAtual > 10) {
+    const scrollAtual = Math.max(0, window.scrollY);
+    if (scrollAtual <= 15) {
+        topo.classList.remove('esconder');
+    } else if (scrollAtual > ultimoScroll + 4) {
         topo.classList.add('esconder');
-    } else {
+    } else if (scrollAtual < ultimoScroll - 4) {
         topo.classList.remove('esconder');
     }
     ultimoScroll = scrollAtual;
@@ -30,9 +32,16 @@ window.addEventListener('scroll', () => {
 /* Controle dos menus (Desktop e Mobile) */
 if (botaoMenu) {
     botaoMenu.addEventListener('click', () => {
-        const aberto = menuLateral.classList.toggle('ativo');
-        menuMobile.classList.add('ativo');
-        botaoMenu.setAttribute('aria-expanded', String(aberto));
+        const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        if (isMobile && menuMobile) {
+            const abertoMobile = menuMobile.classList.toggle('ativo');
+            menuLateral?.classList.remove('ativo');
+            botaoMenu.setAttribute('aria-expanded', String(abertoMobile));
+        } else if (menuLateral) {
+            const abertoDesktop = menuLateral.classList.toggle('ativo');
+            menuMobile?.classList.remove('ativo');
+            botaoMenu.setAttribute('aria-expanded', String(abertoDesktop));
+        }
     });
 }
 
