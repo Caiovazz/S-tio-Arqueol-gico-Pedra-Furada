@@ -354,11 +354,11 @@ body.transicao-fallback {
 .menu-lateral ul {
     list-style: none;
     padding: 0;
-    margin: 0;
+    margin: 190px 0 0;
     display: flex;
     flex-direction: column;
     gap: 30px;
-    transform: translateY(180px);
+    transform: none;
     font-family: var(--fonte-auxiliar);
     font-weight: 400;
     font-style: normal;
@@ -393,16 +393,21 @@ body.transicao-fallback {
 }
 
 .logo-menu {
-    padding: 30px 20px;
+    position: absolute;
+    top: 16px;
+    left: 78px;
+    right: 20px;
+    padding: 0;
+    pointer-events: none;
 }
 
 .logo-menu img {
-    width: 400px;
+    width: 245px;
     max-width: 100%;
     height: auto;
     display: block;
-    transform: translateY(-360px);
-    margin-left: 25px;
+    margin: 0 auto;
+    transform: none;
 }
 
 .fechar-menu {
@@ -2748,6 +2753,921 @@ main {
 }
 
 /* ==========================================================================
+   Página "Sobre o Site" (Hero Imersivo, Extensão, Fontes e Guia de Alerta)
+   ========================================================================== */
+.pagina-sobre {
+    padding-bottom: 72px;
+}
+
+/* Hero amplo ocupando quase toda a tela com fusão suave em degradê */
+.hero-sobre {
+    position: relative;
+    width: 100%;
+    height: clamp(540px, 93vh, 920px);
+    overflow: hidden;
+    background-color: #1c2c24;
+}
+
+.hero-sobre-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    display: block;
+    animation: zoomHeroSobre 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zoomHeroSobre {
+    from {
+        transform: scale(1.045);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.hero-sobre::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        rgba(1, 35, 19, 0.42) 0%,
+        rgba(1, 35, 19, 0.08) 22%,
+        rgba(254, 228, 213, 0) 56%,
+        rgba(254, 228, 213, 0.46) 76%,
+        rgba(254, 228, 213, 0.88) 90%,
+        var(--cor-fundo) 100%
+    );
+}
+
+.hero-sobre-chamada {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: calc(100% - 32px);
+    text-align: center;
+    pointer-events: none;
+}
+
+.hero-sobre-selo {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background-color: rgba(1, 52, 29, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(254, 228, 213, 0.42);
+    color: var(--cor-fundo);
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+.folha-sobre-topo-esq img {
+    width: 185px;
+    transform: translateY(-20px);
+    opacity: 0.86;
+}
+
+.folha-sobre-topo-dir img {
+    width: 190px;
+    transform: translateY(140px);
+    opacity: 0.86;
+}
+
+.folha-sobre-meio-esq img {
+    width: 180px;
+    transform: translateY(380px);
+    opacity: 0.82;
+}
+
+.folha-sobre-meio-dir img {
+    width: 185px;
+    transform: translateY(980px);
+    opacity: 0.82;
+}
+
+/* 1. Seção Sobre o Projeto */
+.secao-sobre-projeto,
+.secao-fontes-completas,
+.secao-turismo-consciente {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.secao-sobre-projeto {
+    margin-top: -64px;
+}
+
+.sobre-painel-principal,
+.fontes-painel {
+    padding: 56px 54px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.95) 0%, rgba(254, 236, 224, 0.86) 100%);
+    border-top: 6px solid var(--cor-verde-menu);
+    box-shadow: 0 18px 44px rgba(58, 38, 27, 0.1);
+}
+
+.sobre-painel-principal {
+    text-align: center;
+}
+
+.sobre-texto-abertura {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* Bloco Educação para todas as idades */
+.sobre-bloco-educacao {
+    margin-top: 42px;
+    padding: 36px 38px;
+    border-radius: 15px;
+    text-align: left;
+    background-color: rgba(1, 65, 36, 0.055);
+    border: 1px solid rgba(1, 65, 36, 0.16);
+    border-left: 5px solid var(--cor-terracota-mobile);
+}
+
+.sobre-educacao-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.sobre-educacao-icone {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-terracota-mobile);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(198, 103, 47, 0.28);
+}
+
+.sobre-educacao-icone svg {
+    width: 26px;
+    height: 26px;
+}
+
+.sobre-educacao-cabecalho h2 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    line-height: 1.22;
+    letter-spacing: 0.6px;
+    color: var(--cor-verde-menu);
+}
+
+/* Bloco O objetivo deste espaço (4 Pilares) */
+.sobre-bloco-objetivos {
+    margin-top: 44px;
+    padding-top: 38px;
+    border-top: 1px solid rgba(58, 38, 27, 0.13);
+}
+
+.sobre-subtitulo-central {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    letter-spacing: 0.8px;
+    color: var(--cor-verde-menu);
+    margin-bottom: 12px;
+}
+
+.sobre-objetivos-intro {
+    max-width: 700px;
+    margin: 0 auto 28px;
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+    line-height: 1.8;
+    color: var(--cor-texto-escuro);
+}
+
+.sobre-pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    text-align: left;
+}
+
+.sobre-pilar-card {
+    padding: 28px 26px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(198, 103, 47, 0.25);
+    border-top: 4px solid var(--cor-terracota-mobile);
+    box-shadow: 0 10px 24px rgba(58, 38, 27, 0.06);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.sobre-pilar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(58, 38, 27, 0.12);
+}
+
+.sobre-pilar-verde {
+    border-color: rgba(1, 65, 36, 0.22);
+    border-top-color: var(--cor-verde-menu);
+}
+
+.sobre-pilar-icone {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(198, 103, 47, 0.14);
+    color: var(--cor-terracota-mobile);
+    margin-bottom: 14px;
+}
+
+.sobre-pilar-verde .sobre-pilar-icone {
+    background-color: rgba(1, 65, 36, 0.11);
+    color: var(--cor-verde-menu);
+}
+
+.sobre-pilar-icone svg {
+    width: 22px;
+    height: 22px;
+}
+
+.sobre-pilar-card h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+    color: var(--cor-verde-menu);
+    margin-bottom: 10px;
+}
+
+.sobre-pilar-verde h3 {
+    color: var(--cor-terracota-mobile);
+}
+
+.sobre-pilar-card p {
+    font-family: var(--fonte-corpo);
+    font-size: 0.98rem;
+    line-height: 1.76;
+    color: var(--cor-texto-escuro);
+}
+
+/* Selo de Ênfase Máxima: Projeto Independente de Extensão Universitária */
+.sobre-selo-institucional {
+    margin-top: 44px;
+    padding: 34px 38px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    text-align: left;
+    background:
+        radial-gradient(ellipse 75% 80% at 0% 50%, rgba(198, 103, 47, 0.25) 0%, transparent 70%),
+        linear-gradient(145deg, #014124 0%, #022f1a 60%, #161411 100%);
+    border: 2px solid rgba(246, 173, 123, 0.55);
+    box-shadow:
+        0 18px 40px rgba(1, 35, 19, 0.26),
+        0 0 0 6px rgba(198, 103, 47, 0.12);
+    color: var(--cor-fundo);
+}
+
+.sobre-selo-emblema {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-terracota-mobile);
+    border: 3px solid rgba(254, 228, 213, 0.65);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.sobre-selo-emblema svg {
+    width: 34px;
+    height: 34px;
+}
+
+.sobre-selo-tag {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #ffbe8f;
+    margin-bottom: 6px;
+}
+
+.sobre-selo-conteudo p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.06rem, 1.4vw, 1.24rem);
+    font-weight: 600;
+    line-height: 1.7;
+    color: #ffffff;
+}
+
+/* 2. Seção Rigor Científico e Fontes */
+.fontes-painel {
+    border-top-color: var(--cor-terracota-mobile);
+    text-align: center;
+}
+
+.fontes-instituicoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.fonte-instituicao-pill {
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.08);
+    border: 1px solid rgba(1, 65, 36, 0.24);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.fontes-intro {
+    max-width: 790px;
+    margin: 0 auto 34px;
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.02rem, 1.32vw, 1.15rem);
+    line-height: 1.86;
+    color: var(--cor-texto-escuro);
+}
+
+.fontes-acervo-titulo {
+    text-align: left;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid rgba(1, 65, 36, 0.14);
+}
+
+.fontes-acervo-titulo h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    letter-spacing: 0.6px;
+    color: var(--cor-verde-menu);
+}
+
+.fontes-acervo-lista {
+    text-align: left;
+}
+
+.fonte-categoria-tag {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--cor-terracota-mobile);
+    background-color: rgba(198, 103, 47, 0.12);
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+
+/* 3. Seção de Grande Destaque e Alerta: Guia de Turismo Consciente */
+.turismo-alerta-painel {
+    padding: 54px 50px;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse 85% 45% at 50% 0%, rgba(212, 77, 39, 0.28) 0%, transparent 70%),
+        linear-gradient(160deg, #1f110d 0%, #2b1812 45%, #022d19 100%);
+    border-top: 7px solid #d9532f;
+    border-left: 2px solid rgba(246, 173, 123, 0.32);
+    border-right: 2px solid rgba(246, 173, 123, 0.32);
+    border-bottom: 2px solid rgba(246, 173, 123, 0.32);
+    box-shadow:
+        0 26px 56px rgba(24, 14, 10, 0.32),
+        0 0 0 7px rgba(217, 83, 47, 0.15);
+    color: var(--cor-fundo);
+}
+
+.turismo-alerta-cabecalho {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 36px;
+}
+
+.turismo-alerta-selo-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: #c93b1e;
+    border: 1px solid rgba(255, 220, 205, 0.55);
+    color: #ffffff;
+    font-family: var(--fonte-corpo);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(201, 59, 30, 0.4);
+    margin-bottom: 18px;
+}
+
+.turismo-alerta-selo-topo svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+}
+
+.turismo-alerta-cabecalho h2 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 2.95rem);
+    line-height: 1.18;
+    letter-spacing: 0.9px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.turismo-alerta-cabecalho h2::after {
+    content: "";
+    display: block;
+    width: 92px;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 2px;
+    background-color: #f07b48;
+}
+
+.turismo-alerta-intro {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.05rem, 1.38vw, 1.2rem);
+    line-height: 1.85;
+    color: rgba(254, 228, 213, 0.95);
+    margin-bottom: 20px;
+}
+
+.turismo-alerta-chamada {
+    display: inline-block;
+    font-family: var(--fonte-menu);
+    font-size: 1.3rem;
+    letter-spacing: 0.8px;
+    color: #ffc299;
+}
+
+/* Grade das 6 Regras de Visitação Consciente */
+.turismo-regras-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.turismo-regra-card {
+    padding: 28px 26px;
+    border-radius: 15px;
+    background-color: rgba(254, 228, 213, 0.08);
+    border: 1px solid rgba(254, 228, 213, 0.22);
+    border-left: 5px solid #48a878;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.turismo-regra-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(254, 228, 213, 0.13);
+}
+
+.turismo-regra-critica {
+    border-left-color: #e85a37;
+    background-color: rgba(217, 83, 47, 0.11);
+    border-color: rgba(240, 123, 72, 0.34);
+}
+
+.turismo-regra-critica:hover {
+    background-color: rgba(217, 83, 47, 0.17);
+    border-color: rgba(246, 160, 120, 0.65);
+}
+
+.turismo-regra-seguranca {
+    border-left-color: #f0a848;
+    background-color: rgba(240, 168, 72, 0.1);
+    border-color: rgba(240, 168, 72, 0.32);
+}
+
+.turismo-regra-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.turismo-regra-icone {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(72, 168, 120, 0.24);
+    border: 1px solid rgba(130, 224, 176, 0.45);
+    color: #b7f5d4;
+}
+
+.turismo-regra-critica .turismo-regra-icone {
+    background-color: #c93b1e;
+    border-color: rgba(255, 206, 190, 0.6);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(201, 59, 30, 0.38);
+}
+
+.turismo-regra-seguranca .turismo-regra-icone {
+    background-color: rgba(230, 146, 36, 0.3);
+    border-color: rgba(255, 214, 145, 0.55);
+    color: #ffe3b0;
+}
+
+.turismo-regra-icone svg {
+    width: 23px;
+    height: 23px;
+}
+
+.turismo-regra-nivel {
+    font-family: var(--fonte-corpo);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #a8ebc8;
+}
+
+.turismo-regra-critica .turismo-regra-nivel {
+    color: #ffb29b;
+}
+
+.turismo-regra-seguranca .turismo-regra-nivel {
+    color: #ffd996;
+}
+
+.turismo-regra-card h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.38rem;
+    line-height: 1.24;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.turismo-regra-card p {
+    font-family: var(--fonte-corpo);
+    font-size: 0.97rem;
+    line-height: 1.76;
+    color: rgba(254, 228, 213, 0.92);
+}
+
+/* Lembrete Final Monumental */
+.turismo-lembrete-final {
+    margin-top: 34px;
+    padding: 30px 34px;
+    border-radius: 16px;
+    text-align: center;
+    background: linear-gradient(135deg, #c6672f 0%, #a34716 100%);
+    border: 2px solid rgba(255, 235, 220, 0.55);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.turismo-lembrete-selo {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 245, 238, 0.92);
+    background-color: rgba(0, 0, 0, 0.22);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.turismo-lembrete-final p {
+    max-width: 740px;
+    margin: 0 auto;
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.08rem, 1.48vw, 1.28rem);
+    line-height: 1.72;
+    color: #ffffff;
+}
+
+.turismo-lembrete-final strong {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    font-size: 1.12em;
+    color: #fff3e8;
+}
+
+/* ==========================================================================
+   4. Seção Especial: "Quem está por trás?" (Autor e Contato — Caio Vaz)
+   ========================================================================== */
+.secao-autor {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+    scroll-margin-top: 32px;
+}
+
+.autor-painel {
+    padding: 54px 52px;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse 70% 50% at 0% 0%, rgba(198, 103, 47, 0.12) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(255, 252, 249, 0.96) 0%, rgba(254, 237, 225, 0.88) 100%);
+    border-top: 6px solid var(--cor-verde-menu);
+    border-bottom: 4px solid var(--cor-terracota-mobile);
+    box-shadow: 0 20px 48px rgba(58, 38, 27, 0.12);
+}
+
+.autor-perfil-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.autor-foto-coluna {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.autor-foto-moldura {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #241913;
+    border: 3px solid var(--cor-terracota-mobile);
+    box-shadow:
+        0 18px 38px rgba(36, 24, 16, 0.24),
+        0 0 0 7px rgba(1, 65, 36, 0.1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.autor-foto-moldura:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 24px 44px rgba(36, 24, 16, 0.3),
+        0 0 0 7px rgba(198, 103, 47, 0.18);
+}
+
+.autor-foto-moldura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.autor-foto-cracha {
+    margin-top: -20px;
+    position: relative;
+    z-index: 2;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #014124 0%, #022c18 100%);
+    border: 2px solid rgba(254, 228, 213, 0.65);
+    box-shadow: 0 8px 20px rgba(1, 35, 19, 0.28);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.autor-foto-cracha strong {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.15rem;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+}
+
+.autor-foto-cracha span {
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #ffbe8f;
+}
+
+.autor-titulo {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.5vw, 2.85rem);
+    line-height: 1.16;
+    letter-spacing: 0.8px;
+    color: var(--cor-verde-menu);
+    margin-bottom: 16px;
+}
+
+.autor-titulo::after {
+    content: "";
+    display: block;
+    width: 82px;
+    height: 4px;
+    margin-top: 14px;
+    border-radius: 2px;
+    background-color: var(--cor-terracota-mobile);
+}
+
+.autor-tags-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.autor-tag {
+    font-family: var(--fonte-corpo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.08);
+    border: 1px solid rgba(1, 65, 36, 0.22);
+    padding: 5px 13px;
+    border-radius: 999px;
+}
+
+.autor-bio-texto strong {
+    color: var(--cor-verde-menu);
+    font-weight: 600;
+}
+
+/* Hub de Contato: "Vamos conversar?" */
+.autor-contato-bloco {
+    margin-top: 42px;
+    padding: 38px 36px;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(198, 103, 47, 0.24) 0%, transparent 72%),
+        linear-gradient(150deg, #013d22 0%, #022a17 58%, #161310 100%);
+    border-top: 5px solid var(--cor-terracota-mobile);
+    box-shadow: 0 18px 40px rgba(1, 35, 19, 0.24);
+    color: var(--cor-fundo);
+}
+
+.autor-contato-topo {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 28px;
+}
+
+.autor-contato-etiqueta {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #ffc296;
+    background-color: rgba(198, 103, 47, 0.26);
+    border: 1px solid rgba(246, 173, 123, 0.55);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.autor-contato-topo h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.autor-contato-topo p {
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(254, 228, 213, 0.9);
+}
+
+.autor-canais-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.autor-canal-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 22px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    background-color: rgba(254, 228, 213, 0.09);
+    border: 1px solid rgba(254, 228, 213, 0.22);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.autor-canal-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(254, 228, 213, 0.16);
+    border-color: rgba(246, 173, 123, 0.75);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+.autor-canal-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.autor-icone-linkedin {
+    background: linear-gradient(135deg, #0a66c2 0%, #07498c 100%);
+}
+
+.autor-icone-github {
+    background: linear-gradient(135deg, #333333 0%, #171515 100%);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.autor-icone-email {
+    background: linear-gradient(135deg, #c6672f 0%, #9b4515 100%);
+}
+
+.autor-canal-icone svg {
+    width: 24px;
+    height: 24px;
+}
+
+.autor-canal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.autor-canal-nome {
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #ffc296;
+}
+
+.autor-canal-valor {
+    font-family: var(--fonte-corpo);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    word-break: break-word;
+}
+
+.autor-canal-acao {
+    margin-top: 4px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    color: rgba(254, 228, 213, 0.8);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.autor-canal-card:hover .autor-canal-acao {
+    color: #ffffff;
+}
+
+/* ==========================================================================
    Modal Lightbox para Ampliar Fotos da Galeria
    ========================================================================== */
 .lightbox-modal {
@@ -3493,6 +4413,149 @@ main {
         height: auto;
     }
 
+    /* Página Sobre o Site no Mobile */
+    .pagina-sobre {
+        padding-bottom: 44px;
+    }
+
+    .hero-sobre {
+        height: clamp(360px, 68vh, 540px);
+    }
+
+    .hero-sobre-chamada {
+        bottom: 52px;
+    }
+
+    .hero-sobre-selo {
+        font-size: 0.72rem;
+        letter-spacing: 1px;
+        padding: 6px 14px;
+    }
+
+    .folha-sobre-topo-esq img,
+    .folha-sobre-topo-dir img,
+    .folha-sobre-meio-esq img,
+    .folha-sobre-meio-dir img {
+        width: 72px;
+        opacity: 0.4;
+    }
+
+    .secao-sobre-projeto,
+    .secao-fontes-completas,
+    .secao-turismo-consciente {
+        width: auto;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .secao-sobre-projeto {
+        margin-top: -32px;
+    }
+
+    .sobre-painel-principal,
+    .fontes-painel {
+        padding: 32px 20px;
+    }
+
+    .sobre-bloco-educacao {
+        margin-top: 28px;
+        padding: 24px 18px;
+    }
+
+    .sobre-educacao-cabecalho {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .sobre-educacao-icone {
+        width: 42px;
+        height: 42px;
+    }
+
+    .sobre-pilares-grid,
+    .turismo-regras-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .sobre-pilar-card,
+    .turismo-regra-card {
+        padding: 22px 18px;
+    }
+
+    .sobre-selo-institucional {
+        margin-top: 32px;
+        padding: 26px 20px;
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .turismo-alerta-painel {
+        padding: 32px 18px;
+    }
+
+    .turismo-alerta-selo-topo {
+        font-size: 0.72rem;
+        padding: 7px 13px;
+        letter-spacing: 0.9px;
+    }
+
+    .turismo-lembrete-final {
+        margin-top: 26px;
+        padding: 24px 18px;
+    }
+
+    /* Seção Quem está por trás? (Autor e Contato) no Mobile */
+    .secao-autor {
+        width: auto;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .autor-painel {
+        padding: 32px 20px;
+    }
+
+    .autor-perfil-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .autor-foto-moldura {
+        max-width: 220px;
+    }
+
+    .autor-titulo::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .autor-tags-area {
+        justify-content: center;
+    }
+
+    .autor-bio-texto {
+        text-align: left;
+    }
+
+    .autor-contato-bloco {
+        margin-top: 30px;
+        padding: 28px 18px;
+    }
+
+    .autor-canais-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .autor-canal-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 18px 16px;
+    }
+
     /* Menu Mobile */
     .menu-mobile {
         display: block;
@@ -3504,11 +4567,11 @@ main {
         z-index: 99999;
         background-color: var(--cor-terracota-mobile);
 
-        /* Logo decorativo */
+        /* Logo decorativo completo sem cortar nas bordas */
         background-image: url('../Midia/logo.PNG');
         background-repeat: no-repeat;
-        background-size: 58%;
-        background-position: -24px 8px;
+        background-size: 195px auto;
+        background-position: 18px 14px;
 
         transform: translateY(-100%);
         transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3621,7 +4684,11 @@ main {
     .folha-geo-fim-esq img,
     .folha-geo-fim-dir img,
     .folha-rupestre-esq img,
-    .folha-rupestre-dir img {
+    .folha-rupestre-dir img,
+    .folha-sobre-topo-esq img,
+    .folha-sobre-topo-dir img,
+    .folha-sobre-meio-esq img,
+    .folha-sobre-meio-dir img {
         width: 64px;
         opacity: 0.4;
     }
@@ -3642,7 +4709,11 @@ main {
     .mega-card-destaque,
     .megafauna-outros-topo,
     .raridade-cabecalho,
-    .raridade-card-protagonista {
+    .raridade-card-protagonista,
+    .sobre-painel-principal,
+    .fontes-painel,
+    .turismo-alerta-painel,
+    .autor-painel {
         padding: 24px 16px;
     }
 
@@ -3651,7 +4722,11 @@ main {
     .secao-geologia,
     .secao-rupestre,
     .secao-megafauna,
-    .secao-raridade {
+    .secao-raridade,
+    .secao-sobre-projeto,
+    .secao-fontes-completas,
+    .secao-turismo-consciente,
+    .secao-autor {
         margin-left: 12px;
         margin-right: 12px;
     }

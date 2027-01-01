@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a origem acadêmica e extensionista do site Parque Pedra Furada (Venturosa/PE), todas as fontes científicas utilizadas e o guia de turismo consciente.">
+    <title>Sobre o Site – Parque Pedra Furada (Venturosa/PE)</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bungee+Inline&family=League+Gothic&family=Lora:ital,wght@0,400..600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="prefetch" href="index.html">
+    <link rel="prefetch" href="parque.html">
+</head>
+<body>
+
+    <header class="topo aparecer">
+        <!-- Navegação principal do site -->
+        <nav class="menu" aria-label="Navegação principal">
+            <ul class="menu-links">
+                <li class="link-desktop-e"><a href="sobre.html" aria-current="page">Sobre o site</a></li>
+                <li class="link-desktop-d"><a href="parque.html">O parque</a></li>
+            </ul>
+
+            <button type="button" class="menu-botao" aria-label="Abrir menu" aria-expanded="false">
+                <img src="Midia/icone menu.png" alt="" class="menu-icon" aria-hidden="true">
+            </button>
+
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada" class="logo">
+
+            <div class="idiomas" role="group" aria-label="Seletor de idioma">
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('pt')" aria-label="Traduzir para Português" title="Português">
+                    <img src="Midia/Brasil.png" alt="Bandeira do Brasil">
+                </button>
+                <button type="button" class="btn-idioma" onclick="trocarIdioma('en')" aria-label="Traduzir para Inglês" title="English">
+                    <img src="Midia/Eua.png" alt="Bandeira dos Estados Unidos" class="eua-img">
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Menu lateral (Desktop) -->
+    <aside class="menu-lateral" aria-label="Menu lateral">
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="parque.html">O parque</a></li>
+                <li><a href="sobre.html" aria-current="page">Sobre o site</a></li>
+            </ul>
+        </nav>
+
+        <div class="logo-menu">
+            <img src="Midia/logo.PNG" alt="Logo do Parque Pedra Furada">
+        </div>
+
+        <button type="button" class="fechar-menu" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar" aria-hidden="true">
+        </button>
+    </aside>
+
+    <!-- Menu hambúrguer (Mobile) -->
+    <aside class="menu-mobile" aria-label="Menu mobile">
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="parque.html">O parque</a></li>
+                <li><a href="sobre.html" aria-current="page">Sobre o site</a></li>
+            </ul>
+        </nav>
+
+        <button type="button" class="fechar-menu-lateral" aria-label="Fechar menu">
+            <img src="Midia/X.PNG" alt="" class="icon-fechar-lateral" aria-hidden="true">
+        </button>
+    </aside>
+
+    <main id="sobre" class="pagina-sobre">
+
+        <!-- ==============================================================
+             Hero Imersivo de Tela Ampla com Fusão em Degradê
+             ============================================================== -->
+        <section class="hero-sobre" aria-label="Vista panorâmica do Parque Municipal Pedra Furada e do relevo de Venturosa">
+            <img
+                src="Midia/imagem pedraf 38.jpeg"
+                alt="Vista panorâmica elevada do arco granítico da Pedra Furada cercado pela vegetação e serras de Venturosa (PE)"
+                class="hero-sobre-img">
+
+            <div class="hero-sobre-chamada">
+                <span class="hero-sobre-selo">Extensão Universitária • Ciência • Educação Patrimonial</span>
+            </div>
+        </section>
+
+        <!-- Folhas laterais discretas acompanhando o corpo da página -->
+        <div class="folha folha-esq folha-sobre-topo-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="">
+        </div>
+        <div class="folha folha-dir folha-sobre-topo-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="">
+        </div>
+
+        <!-- ==============================================================
+             1. Seção: Sobre o Projeto
+             ============================================================== -->
+        <section class="secao-sobre-projeto" aria-labelledby="titulo-sobre-projeto">
+
+            <article class="sobre-painel-principal">
+                <span class="secao-etiqueta">Análise e Desenvolvimento de Sistemas (ADS) • Venturosa/PE</span>
+                <h1 id="titulo-sobre-projeto" class="geo-titulo-principal">Sobre o Projeto</h1>
+
+                <div class="geo-texto sobre-texto-abertura">
+                    <p>Este site nasceu de uma proposta de atividade extensionista vinculada à conclusão da graduação em Análise e Desenvolvimento de Sistemas (ADS). O desafio era aplicar, na prática, conhecimentos de desenvolvimento de software e web para enfrentar um problema real da minha própria região.</p>
+                    <p>Entre tantas demandas locais, o Parque Pedra Furada, em Venturosa (PE), foi escolhido por um motivo urgente: apesar de abrigar um patrimônio geológico raríssimo no planeta e registros arqueológicos milenares, o local ainda sofre com a falta de valorização, de organização e de informação acessível.</p>
+                    <p>Sem conhecer o verdadeiro valor científico e histórico do que existe ali, parte da sociedade acaba não percebendo a gravidade do vandalismo, das pichações, do descarte de lixo e da depredação. Um dano causado em minutos pode apagar pinturas rupestres e formações naturais que levaram milhares — e até milhões — de anos para existir.</p>
+                </div>
+
+                <!-- Sub-bloco: Educação para todas as idades -->
+                <div class="sobre-bloco-educacao">
+                    <div class="sobre-educacao-cabecalho">
+                        <span class="sobre-educacao-icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.91L5 13.1V17l7 3.82L19 17v-3.9l-7 3.81z"/>
+                            </svg>
+                        </span>
+                        <h2>Educação para todas as idades: da comunidade à sala de aula</h2>
+                    </div>
+
+                    <div class="geo-texto">
+                        <p>Mais do que um guia digital, este projeto foi pensado como uma ferramenta de apoio ao ensino para toda a população, independentemente da idade — de moradores antigos e famílias a visitantes curiosos.</p>
+                        <p>O impacto, porém, é ainda mais especial para crianças e adolescentes em salas de aula. Muitas vezes, temas como formação de rochas, Era do Gelo, fósseis e povos pré-históricos parecem distantes nos livros didáticos. Ao reunir esses dados de forma clara, visual e gratuita, o site facilita o trabalho de professores e estudantes, mostrando que a ciência e a pré-história não estão apenas em museus distantes: elas estão vivas no próprio município. Quando os jovens aprendem a enxergar a Pedra Furada com os olhos da ciência e da história, eles se tornam os principais defensores da sua preservação.</p>
+                    </div>
+                </div>
+
+                <!-- Sub-bloco: O objetivo deste espaço -->
+                <div class="sobre-bloco-objetivos">
+                    <h2 class="sobre-subtitulo-central">O objetivo deste espaço</h2>
+                    <p class="sobre-objetivos-intro">A tecnologia, sozinha, não resolve tudo, mas pode ser uma ponte poderosa para a educação e a conscientização. Este projeto busca:</p>
+
+                    <div class="sobre-pilares-grid">
+                        <div class="sobre-pilar-card">
+                            <span class="sobre-pilar-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                            </span>
+                            <h3>Traduzir a ciência para todos</h3>
+                            <p>Reunir pesquisas acadêmicas (como os estudos da UFPE, SIGEP e CPRM) em uma linguagem acessível para escolas, estudantes, moradores e visitantes.</p>
+                        </div>
+
+                        <div class="sobre-pilar-card sobre-pilar-verde">
+                            <span class="sobre-pilar-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                            </span>
+                            <h3>Apoiar o ensino local</h3>
+                            <p>Servir como material de consulta rápida para aulas de História, Geografia e Ciências, conectando o conteúdo escolar à realidade de Venturosa.</p>
+                        </div>
+
+                        <div class="sobre-pilar-card sobre-pilar-verde">
+                            <span class="sobre-pilar-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                            </span>
+                            <h3>Fortalecer o senso de pertencimento</h3>
+                            <p>Mostrar que a Pedra Furada não é &ldquo;apenas uma pedra no sertão&rdquo;, mas um tesouro natural e cultural de relevância internacional.</p>
+                        </div>
+
+                        <div class="sobre-pilar-card">
+                            <span class="sobre-pilar-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14l-4-4 1.41-1.41L11 12.17l5.59-5.58L18 8l-7 7z"/></svg>
+                            </span>
+                            <h3>Combater a depredação pela informação</h3>
+                            <p>Incentivar o turismo consciente e o cuidado coletivo, porque ninguém preserva aquilo que não conhece.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selo de Ênfase: Natureza Independente e Sem Fins Lucrativos -->
+                <aside class="sobre-selo-institucional" aria-label="Declaração institucional do projeto">
+                    <div class="sobre-selo-emblema" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zm0 7.72L5.6 6.5 12 3.28 18.4 6.5 12 9.72zM4 11.5v5.5c0 2.76 3.58 5 8 5s8-2.24 8-5v-5.5l-8 4-8-4z"/>
+                        </svg>
+                    </div>
+                    <div class="sobre-selo-conteudo">
+                        <span class="sobre-selo-tag">Natureza Acadêmica e Social</span>
+                        <p>Projeto independente de extensão universitária e divulgação científica, desenvolvido sem fins lucrativos e sem vínculo oficial com órgãos governamentais.</p>
+                    </div>
+                </aside>
+            </article>
+        </section>
+
+        <!-- Divisor ornamental -->
+        <div class="vitrine-divisor secao-divisor-geologia" aria-hidden="true">
+            <span class="vitrine-divisor-losango"></span>
+        </div>
+
+        <div class="folha folha-esq folha-sobre-meio-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="" loading="lazy">
+        </div>
+        <div class="folha folha-dir folha-sobre-meio-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="" loading="lazy">
+        </div>
+
+        <!-- ==============================================================
+             2. Seção: Rigor Científico e Fontes
+             ============================================================== -->
+        <section id="fontes-cientificas" class="secao-fontes-completas" aria-labelledby="titulo-fontes">
+            <article class="fontes-painel">
+                <span class="secao-etiqueta">2. Rigor Científico e Fontes</span>
+                <h2 id="titulo-fontes" class="geo-titulo-principal">De onde vêm as informações?</h2>
+
+                <div class="fontes-instituicoes" aria-label="Principais instituições de referência">
+                    <span class="fonte-instituicao-pill">UFPE • Departamento de Geologia</span>
+                    <span class="fonte-instituicao-pill">SIGEP • Sítios Geológicos e Paleobiológicos</span>
+                    <span class="fonte-instituicao-pill">CPRM • Serviço Geológico do Brasil</span>
+                </div>
+
+                <p class="fontes-intro">Todo o conteúdo sobre geologia, megafauna e arqueologia presente neste site é baseado em publicações científicas e levantamentos oficiais — incluindo estudos do Departamento de Geologia da Universidade Federal de Pernambuco (UFPE), da Comissão Brasileira de Sítios Geológicos e Paleobiológicos (SIGEP) e do Serviço Geológico do Brasil (CPRM). Nosso trabalho é traduzir esses artigos técnicos para uma linguagem clara, sem perder a precisão dos fatos.</p>
+
+                <div class="fontes-acervo-titulo">
+                    <h3>Acervo completo de estudos e documentos consultados no site</h3>
+                </div>
+
+                <ul class="rupestre-referencias-lista fontes-acervo-lista">
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Geologia e Geodiversidade</span>
+                        <div class="referencia-item-texto">
+                            <strong>ARRUDA, Ítalo Rodrigo Paulino de et al. (CONIDIS):</strong> <em>Geodiversidade em Venturosa: um estudo de caso no Parque da Pedra Furada – Pernambuco.</em> II Congresso Internacional da Diversidade do Semiárido. Fundamenta os processos de erosão diferencial, fraturas, alívio de pressão e intemperismo.
+                        </div>
+                        <a href="https://editorarealize.com.br/artigo/visualizar/33551" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Acessar artigo científico (CONIDIS)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Geologia • Raridade Mundial • Megafauna</span>
+                        <div class="referencia-item-texto">
+                            <strong>Livro Sítios Geológicos e Paleontológicos do Brasil (Vol. 3, SIGEP, 2013, p. 113–125 — Sítio 063):</strong> estudo técnico sobre o arco granítico no Batólito Alagoinha, paralelos mundiais em granito, enclaves dioríticos, blocos de até 100 toneladas e tanques fossilíferos com preguiça-gigante (<em>Eremotherium</em>).
+                        </div>
+                        <a href="https://sigep.eco.br/sitio063/sitio063_impresso.pdf" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Acessar capítulo impresso da SIGEP (PDF)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Arqueologia e Pinturas Rupestres</span>
+                        <div class="referencia-item-texto">
+                            <strong>Estudo publicado na SIGEP (Sítio 063 — Seção Arqueológica):</strong> documentou os registros rupestres da Tradição Agreste e as pichações que atingiram parcialmente um painel de pinturas pré-históricas.
+                        </div>
+                        <a href="https://sigep.eco.br/sitio063/sitio063.pdf#page=10" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Consultar registro arqueológico (p. 10)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Conservação e Gestão do Parque</span>
+                        <div class="referencia-item-texto">
+                            <strong>Estudo de 2023 – 14º SINAGEO (Simpósio Nacional de Geomorfologia):</strong> identificou falta de fiscalização, ausência de acompanhamento adequado dos visitantes e danos às pinturas rupestres no Parque Municipal da Pedra Furada.
+                        </div>
+                        <a href="https://sinageo.org.br/2023/trabalhos/13/230-94.html" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Consultar pesquisa científica (SINAGEO)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Documentação Oficial e Proteção</span>
+                        <div class="referencia-item-texto">
+                            <strong>Ministério Público Federal (DMPF-e Extrajudicial, 2016):</strong> registro documental de questões relacionadas à segurança, monitoria e conservação do sítio arqueológico.
+                        </div>
+                        <a href="https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-eletronico-dmpf-e/2016/DMPF-EXTRAJUDICIAL-2016-07-26.pdf#page=44" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Consultar documento do MPF (p. 44)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Paleontologia • Megafauna do Agreste</span>
+                        <div class="referencia-item-texto">
+                            <strong>Revista Científica Noctua (Fundação Paranã-Buc, 2018.2, Art. 4):</strong> levantamento sobre ocorrências fossilíferas da megafauna pleistocênica em tanques naturais da região.
+                        </div>
+                        <a href="https://fundacaoparanabuc.org.br/arquivo/3e7bb_4Noctua%202018.2-%20Art.%204.pdf" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Consultar artigo na revista Noctua (PDF)
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+
+                    <li class="referencia-item">
+                        <span class="fonte-categoria-tag">Paleontologia • Mastodontes em Venturosa</span>
+                        <div class="referencia-item-texto">
+                            <strong>Distribuição Geográfica dos Proboscídeos Fósseis do Nordeste do Brasil:</strong> publicação científica que confirma a presença de mastodontes (<em>Proboscidea, Mammalia</em>) nos tanques naturais do Nordeste, incluindo Venturosa/PE.
+                        </div>
+                        <a href="https://www.researchgate.net/publication/354967957_DISTRIBUICAO_GEOGRAFICA_DOS_PROBOSCIDEOS_FOSSEIS_PROBOSCIDEA_MAMMALIA_DO_NORDESTE_DO_BRASIL" target="_blank" rel="noopener noreferrer" class="geo-referencia-link referencia-item-link">
+                            Consultar publicação no ResearchGate
+                            <svg class="geo-referencia-link-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V7h7V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h-2v7h-5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <!-- Divisor ornamental antes do Guia de Alerta -->
+        <div class="vitrine-divisor secao-divisor-geologia" aria-hidden="true">
+            <span class="vitrine-divisor-losango"></span>
+        </div>
+
+        <!-- ==============================================================
+             3. Seção de Grande Destaque e Alerta: Guia de Turismo Consciente
+             ============================================================== -->
+        <section id="turismo-consciente" class="secao-turismo-consciente" aria-labelledby="titulo-turismo-consciente">
+            <div class="turismo-alerta-painel">
+
+                <header class="turismo-alerta-cabecalho">
+                    <div class="turismo-alerta-selo-topo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        <span>Alerta Importante ao Visitante • Preservação e Segurança</span>
+                    </div>
+
+                    <h2 id="titulo-turismo-consciente">Visite com responsabilidade: guia de turismo consciente</h2>
+
+                    <p class="turismo-alerta-intro">A Pedra Furada é um patrimônio natural e arqueológico raro — e, apesar da aparência gigante e indestrutível do granito, é um ambiente extremamente frágil. Cada visita deixa uma marca, e cabe a nós garantir que ela seja positiva.</p>
+
+                    <p class="turismo-alerta-chamada">Ao visitar o parque, adote estas práticas:</p>
+                </header>
+
+                <div class="turismo-regras-grid">
+                    <!-- Regra 1: Alerta Crítico Pinturas -->
+                    <article class="turismo-regra-card turismo-regra-critica">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9A7.9 7.9 0 0 1 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1A7.9 7.9 0 0 1 20 12c0 4.42-3.58 8-8 8z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Alerta Crítico • Patrimônio Rupestre</span>
+                        </div>
+                        <h3>Não toque nas pinturas rupestres (nem passe água ou giz)</h3>
+                        <p>A oleosidade natural das mãos acelera a degradação dos pigmentos milenares. Nunca jogue água para &ldquo;realçar&rdquo; as cores em fotos, nem risque ou piche as rochas — um dano de segundos pode apagar para sempre a história de povos antigos.</p>
+                    </article>
+
+                    <!-- Regra 2: Lixo e Incêndio -->
+                    <article class="turismo-regra-card turismo-regra-critica">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M16 9v10H8V9h8m-1.5-6h-5l-1 1H5v2h14V4h-3.5l-1-1zM18 7H6v12c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Resíduos e Risco de Fogo</span>
+                        </div>
+                        <h3>Traga todo o seu lixo de volta</h3>
+                        <p>Leve uma sacola para recolher garrafas, embalagens e até restos orgânicos (como cascas de frutas), que alteram a alimentação da fauna local. Atenção especial a vidros e bitucas de cigarro, que podem iniciar incêndios na vegetação seca.</p>
+                    </article>
+
+                    <!-- Regra 3: Fogueiras -->
+                    <article class="turismo-regra-card turismo-regra-critica">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Proibição Absoluta</span>
+                        </div>
+                        <h3>Não faça fogueiras</h3>
+                        <p>A Caatinga é muito sensível ao fogo, especialmente nos períodos de estiagem. Uma pequena chama pode sair do controle rapidamente e destruir a flora e o abrigo de animais nativos.</p>
+                    </article>
+
+                    <!-- Regra 4: Flora e Fauna -->
+                    <article class="turismo-regra-card">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Biodiversidade Nativa</span>
+                        </div>
+                        <h3>Preserve a flora e a fauna da Caatinga</h3>
+                        <p>Não arranque cactos, bromélias ou mudas para levar de lembrança, nem alimente ou persiga animais silvestres. Observe a natureza à distância.</p>
+                    </article>
+
+                    <!-- Regra 5: Segurança nos 360 degraus -->
+                    <article class="turismo-regra-card turismo-regra-seguranca">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm1 14h-2v-2h2v2zm0-4h-2V7h2v4z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Segurança Pessoal • 360 Degraus</span>
+                        </div>
+                        <h3>Cuide da sua segurança na escadaria e no arco</h3>
+                        <p>Os 360 degraus de granito e os trechos elevados exigem atenção. Use calçados fechados e antiderrapantes, leve água e protetor solar, respeite os limites de segurança e evite se arriscar em beiradas apenas por uma foto.</p>
+                    </article>
+
+                    <!-- Regra 6: Silêncio -->
+                    <article class="turismo-regra-card">
+                        <div class="turismo-regra-topo">
+                            <span class="turismo-regra-icone" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+                            </span>
+                            <span class="turismo-regra-nivel">Harmonia e Respeito</span>
+                        </div>
+                        <h3>Respeite o silêncio da natureza</h3>
+                        <p>Evite caixas de som em volume alto. O silêncio ajuda a não espantar os animais e garante que outros visitantes também aproveitem a paz do mirante.</p>
+                    </article>
+                </div>
+
+                <!-- Lembrete Final em Destaque Máximo -->
+                <footer class="turismo-lembrete-final">
+                    <span class="turismo-lembrete-selo">Compromisso de Quem Visita</span>
+                    <p><strong>Lembre-se:</strong> Da Pedra Furada, leve apenas fotos e memórias; deixe apenas pegadas — e ajude a conscientizar quem estiver com você.</p>
+                </footer>
+
+            </div>
+        </section>
+
+        <!-- Divisor ornamental antes da Seção do Autor -->
+        <div class="vitrine-divisor secao-divisor-geologia" aria-hidden="true">
+            <span class="vitrine-divisor-losango"></span>
+        </div>
+
+        <!-- ==============================================================
+             4. Seção Especial: Quem está por trás? (Autor e Contato)
+             ============================================================== -->
+        <section id="contato" class="secao-autor" aria-labelledby="titulo-autor">
+            <article class="autor-painel">
+
+                <!-- Topo: Foto de Perfil + Biografia -->
+                <div class="autor-perfil-grid">
+                    <figure class="autor-foto-coluna">
+                        <div class="autor-foto-moldura">
+                            <img
+                                src="Midia/foto de perfil caio.jpeg"
+                                alt="Foto de perfil de Caio Vaz, desenvolvedor do projeto e estudante de Análise e Desenvolvimento de Sistemas"
+                                loading="lazy"
+                                decoding="async">
+                        </div>
+                        <figcaption class="autor-foto-cracha">
+                            <strong>Caio Vaz</strong>
+                            <span>ADS • Venturosa/PE</span>
+                        </figcaption>
+                    </figure>
+
+                    <div class="autor-bio-coluna">
+                        <span class="secao-etiqueta">Idealização, Pesquisa e Desenvolvimento Web</span>
+                        <h2 id="titulo-autor" class="autor-titulo">Quem está por trás?</h2>
+
+                        <div class="autor-tags-area" aria-label="Áreas de atuação e interesse">
+                            <span class="autor-tag">Análise e Desenvolvimento de Sistemas</span>
+                            <span class="autor-tag">Divulgação Científica</span>
+                            <span class="autor-tag">História de Venturosa</span>
+                        </div>
+
+                        <div class="geo-texto autor-bio-texto">
+                            <p>Projeto independente desenvolvido por <strong>Caio Vaz</strong>, estudante de Análise e Desenvolvimento de Sistemas (ADS) e entusiasta de tecnologia, ciência e da história de Venturosa.</p>
+                            <p>O site nasceu da vontade de unir o desenvolvimento web à divulgação científica e cultural, ajudando a colocar a Pedra Furada e o patrimônio do Agreste pernambucano no mapa digital com a qualidade, a precisão e o respeito que eles merecem.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hub de Contato: Vamos conversar? -->
+                <div class="autor-contato-bloco">
+                    <div class="autor-contato-topo">
+                        <span class="autor-contato-etiqueta">Canais Oficiais de Contato</span>
+                        <h3>Vamos conversar?</h3>
+                        <p>Se quiser trocar uma ideia sobre tecnologia, sugerir melhorias para o site ou saber mais sobre outros projetos, entre em contato pelos canais abaixo:</p>
+                    </div>
+
+                    <div class="autor-canais-grid">
+                        <!-- LinkedIn -->
+                        <a
+                            href="https://www.linkedin.com/in/caio-vaz-63b045335?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="autor-canal-card">
+                            <span class="autor-canal-icone autor-icone-linkedin" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                </svg>
+                            </span>
+                            <div class="autor-canal-info">
+                                <span class="autor-canal-nome">LinkedIn</span>
+                                <strong class="autor-canal-valor">Caio Vaz</strong>
+                                <span class="autor-canal-acao">Acessar perfil profissional &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- GitHub -->
+                        <a
+                            href="https://github.com/Caiovazz"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="autor-canal-card">
+                            <span class="autor-canal-icone autor-icone-github" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path fill="currentColor" d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                                </svg>
+                            </span>
+                            <div class="autor-canal-info">
+                                <span class="autor-canal-nome">GitHub</span>
+                                <strong class="autor-canal-valor">github.com/Caiovazz</strong>
+                                <span class="autor-canal-acao">Ver repositórios e projetos &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- E-mail Profissional -->
+                        <a
+                            href="mailto:caio.vaz.dev@gmail.com"
+                            class="autor-canal-card">
+                            <span class="autor-canal-icone autor-icone-email" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </span>
+                            <div class="autor-canal-info">
+                                <span class="autor-canal-nome">E-mail profissional</span>
+                                <strong class="autor-canal-valor">caio.vaz.dev@gmail.com</strong>
+                                <span class="autor-canal-acao">Enviar mensagem direta &rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </section>
+
+        <div class="folha folha-esq folha-geo-fim-esq" aria-hidden="true">
+            <img src="Midia/folhas E.PNG" alt="" loading="lazy">
+        </div>
+        <div class="folha folha-dir folha-geo-fim-dir" aria-hidden="true">
+            <img src="Midia/folhas D.PNG" alt="" loading="lazy">
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <p class="rodape-titulo">Parque Pedra Furada – Venturosa/PE</p>
+            <p class="rodape-creditos">Desenvolvido por Caio Vaz – Projeto de Atividade Extensionista.</p>
+            <p class="rodape-iniciativa">Iniciativa educativa, cultural e sem fins lucrativos.</p>
+            <span class="rodape-divisor" aria-hidden="true"></span>
+            <p class="rodape-direitos">&copy; 2027 – Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Container oculto do Google Translate -->
+    <div id="google_translate_element"></div>
+
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'pt' },
+                'google_translate_element'
+            );
+        }
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+    <script src="Js/main.js" defer></script>
+</body>
+</html>
