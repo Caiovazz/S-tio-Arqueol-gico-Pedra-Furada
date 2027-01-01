@@ -138,11 +138,13 @@ if (modalLightbox) {
         document.body.style.overflow = '';
     };
 
-    document.querySelectorAll('.vandalismo-ampliar').forEach((gatilho) => {
+    document.querySelectorAll('.vandalismo-ampliar, .megafauna-ampliar').forEach((gatilho) => {
         gatilho.addEventListener('click', () => {
-            const src = gatilho.dataset.full;
-            const legenda = gatilho.dataset.caption || '';
+            if (gatilho.classList.contains('mega-foto-pendente')) return;
+
             const imgInterna = gatilho.querySelector('img');
+            const src = (imgInterna && imgInterna.currentSrc) || gatilho.dataset.full;
+            const legenda = gatilho.dataset.caption || '';
 
             imgLightbox.src = src;
             imgLightbox.alt = imgInterna ? imgInterna.alt : legenda;
@@ -167,6 +169,43 @@ if (modalLightbox) {
         }
     });
 }
+
+/* ==========================================================================
+   Resolução Automática de Extensões para Imagens da Megafauna (Preguiça 1..3)
+   ========================================================================== */
+document.querySelectorAll('img.img-auto-ext[data-base]').forEach((img) => {
+    const base = img.dataset.base;
+    const baseSemCedilha = base.replace(/ç/g, 'c').replace(/Ç/g, 'C');
+    const extensoes = ['jpg', 'jpeg', 'webp', 'png', 'avif', 'JPG', 'PNG'];
+    const tentativas = [];
+
+    [base, baseSemCedilha].forEach((nome) => {
+        extensoes.forEach((ext) => {
+            const candidato = `${nome}.${ext}`;
+            if (!tentativas.includes(candidato)) tentativas.push(candidato);
+        });
+    });
+
+    let indice = 1;
+
+    img.addEventListener('error', () => {
+        if (indice < tentativas.length) {
+            const proximo = tentativas[indice++];
+            img.src = proximo;
+            const botaoPai = img.closest('.megafauna-ampliar');
+            if (botaoPai) botaoPai.dataset.full = proximo;
+        } else {
+            const botaoPai = img.closest('.megafauna-ampliar');
+            if (botaoPai && !botaoPai.classList.contains('mega-foto-pendente')) {
+                botaoPai.classList.add('mega-foto-pendente');
+                const aviso = document.createElement('span');
+                aviso.className = 'mega-aviso-pendente';
+                aviso.textContent = `Adicione "${base}" na pasta Midia`;
+                botaoPai.appendChild(aviso);
+            }
+        }
+    });
+});
 
 /* ==========================================================================
    Transição entre Páginas (Usa View Transitions nativas sem atraso;

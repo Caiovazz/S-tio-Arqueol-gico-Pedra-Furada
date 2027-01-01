@@ -2126,6 +2126,353 @@ main {
 }
 
 /* ==========================================================================
+   Seção de Curiosidades: "A Savana de Gigantes (Megafauna)"
+   ========================================================================== */
+.secao-megafauna {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.megafauna-abertura {
+    padding: 56px 52px;
+    border-radius: 18px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(198, 103, 47, 0.28) 0%, transparent 72%),
+        linear-gradient(155deg, #1b120c 0%, #2a1b12 46%, #01381f 100%);
+    border-top: 6px solid var(--cor-terracota-mobile);
+    box-shadow: 0 22px 50px rgba(24, 16, 11, 0.24);
+    color: var(--cor-fundo);
+}
+
+.megafauna-etiqueta {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #f8b88b;
+    background-color: rgba(198, 103, 47, 0.24);
+    border: 1px solid rgba(198, 103, 47, 0.56);
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.megafauna-titulo {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 3.9vw, 3.25rem);
+    line-height: 1.16;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin-bottom: 22px;
+}
+
+.megafauna-titulo::after {
+    content: "";
+    display: block;
+    width: 96px;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 2px;
+    background-color: var(--cor-terracota-mobile);
+}
+
+.megafauna-marcos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 26px;
+}
+
+.megafauna-marco {
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--cor-fundo);
+    background-color: rgba(254, 228, 213, 0.1);
+    border: 1px solid rgba(254, 228, 213, 0.24);
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.megafauna-intro {
+    max-width: 780px;
+    margin: 0 auto;
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.03rem, 1.35vw, 1.18rem);
+    line-height: 1.88;
+    color: rgba(254, 228, 213, 0.94);
+}
+
+/* Protagonistas (Preguiça-gigante e Mastodontes) */
+.megafauna-protagonistas {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 34px;
+}
+
+.mega-card {
+    padding: 38px 40px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.92) 0%, rgba(254, 236, 223, 0.82) 100%);
+    border-left: 6px solid var(--cor-terracota-mobile);
+    border-top: 1px solid rgba(198, 103, 47, 0.22);
+    box-shadow: 0 14px 36px rgba(58, 38, 27, 0.1);
+}
+
+.mega-card-destaque {
+    padding: 44px 46px;
+    box-shadow: 0 18px 42px rgba(58, 38, 27, 0.12);
+}
+
+.mega-card-verde {
+    border-left-color: var(--cor-verde-menu);
+    border-top-color: rgba(1, 65, 36, 0.18);
+}
+
+.mega-card-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.mega-selo-escala {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #ffffff;
+    background-color: var(--cor-terracota-mobile);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(198, 103, 47, 0.25);
+}
+
+.mega-card-verde .mega-selo-escala {
+    background-color: var(--cor-verde-menu);
+    box-shadow: 0 4px 12px rgba(1, 65, 36, 0.22);
+}
+
+.mega-card h3,
+.mega-card h4 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: 0.7px;
+    color: var(--cor-verde-menu);
+}
+
+.mega-card-verde h3,
+.mega-card-verde h4 {
+    color: var(--cor-terracota-mobile);
+}
+
+.mega-card h3 em,
+.mega-card h4 em {
+    font-family: var(--fonte-corpo);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 0.72em;
+    letter-spacing: 0.2px;
+    color: rgba(58, 38, 27, 0.78);
+}
+
+.mega-icone-fosil {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fonte-menu);
+    font-size: 1.45rem;
+    letter-spacing: 1px;
+    color: var(--cor-terracota-mobile);
+    background-color: rgba(198, 103, 47, 0.12);
+    border: 1px solid rgba(198, 103, 47, 0.32);
+}
+
+.mega-card-verde .mega-icone-fosil {
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.09);
+    border-color: rgba(1, 65, 36, 0.25);
+}
+
+.mega-descricao,
+.mega-subdescricao {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.02rem, 1.32vw, 1.15rem);
+    line-height: 1.85;
+    color: var(--cor-texto-escuro);
+    margin-bottom: 6px;
+}
+
+/* Galeria tripla de cada gigante: sem bordas, ocupando 100% do card e sem cortar */
+.mega-galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+/* Colunas calibradas pela proporção exata de cada trio para igualar alturas sem cortar nem sobrar borda */
+.mega-galeria-preguica {
+    grid-template-columns: 0.842fr 1.037fr 1.33fr;
+}
+
+.mega-galeria-mastodonte {
+    grid-template-columns: 1.46fr 1.582fr 1.601fr;
+}
+
+.mega-galeria-tigre {
+    grid-template-columns: 1.731fr 1.196fr 1.644fr;
+}
+
+.mega-galeria-tatu {
+    grid-template-columns: 1.336fr 0.888fr 1.027fr;
+}
+
+.mega-galeria-toxodonte {
+    grid-template-columns: 1.557fr 0.75fr 1.323fr;
+}
+
+.mega-galeria-cavalo {
+    grid-template-columns: 1.347fr 1.16fr 1.216fr;
+}
+
+.mega-foto-card {
+    margin: 0;
+    display: flex;
+}
+
+.megafauna-ampliar {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: transparent;
+    box-shadow: 0 12px 26px rgba(36, 24, 16, 0.16);
+    cursor: zoom-in;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.megafauna-ampliar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px rgba(36, 24, 16, 0.28);
+}
+
+.megafauna-ampliar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.megafauna-ampliar:hover img {
+    transform: scale(1.035);
+}
+
+.mega-zoom-badge {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: rgba(20, 14, 10, 0.8);
+    color: var(--cor-fundo);
+    font-family: var(--fonte-corpo);
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.88;
+    transition: background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.megafauna-ampliar:hover .mega-zoom-badge {
+    background-color: var(--cor-terracota-mobile);
+    opacity: 1;
+}
+
+/* Estado elegante caso alguma foto ainda não tenha sido adicionada à pasta Midia */
+.megafauna-ampliar.mega-foto-pendente {
+    cursor: default;
+    border-style: dashed;
+    border-color: rgba(254, 228, 213, 0.35);
+    padding: 16px;
+    text-align: center;
+}
+
+.megafauna-ampliar.mega-foto-pendente img,
+.megafauna-ampliar.mega-foto-pendente .mega-zoom-badge {
+    display: none;
+}
+
+.mega-aviso-pendente {
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: rgba(254, 228, 213, 0.85);
+}
+
+/* Subseção: Outros gigantes do Agreste */
+.megafauna-outros-bloco {
+    margin-top: 46px;
+}
+
+.megafauna-outros-topo {
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto 30px;
+    padding: 38px 40px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.88) 0%, rgba(254, 236, 224, 0.78) 100%);
+    border-top: 5px solid var(--cor-verde-menu);
+    box-shadow: 0 12px 30px rgba(58, 38, 27, 0.08);
+}
+
+.megafauna-outros-topo h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3vw, 2.45rem);
+    letter-spacing: 0.8px;
+    color: var(--cor-verde-menu);
+    margin-bottom: 16px;
+}
+
+.megafauna-outros-topo p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1rem, 1.3vw, 1.13rem);
+    line-height: 1.85;
+    color: var(--cor-texto-escuro);
+}
+
+.megafauna-outros-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+/* ==========================================================================
    Modal Lightbox para Ampliar Fotos da Galeria
    ========================================================================== */
 .lightbox-modal {
@@ -2712,6 +3059,70 @@ main {
         font-size: 0.86rem;
     }
 
+    /* Seção Savana de Gigantes (Megafauna) no Mobile */
+    .secao-megafauna {
+        width: auto;
+        margin: 0 16px;
+    }
+
+    .megafauna-abertura {
+        padding: 34px 20px;
+    }
+
+    .megafauna-titulo {
+        font-size: clamp(1.7rem, 6.4vw, 2.3rem);
+    }
+
+    .megafauna-marco {
+        font-size: 0.78rem;
+        padding: 5px 11px;
+    }
+
+    .megafauna-protagonistas {
+        gap: 22px;
+        margin-top: 24px;
+    }
+
+    .mega-card,
+    .mega-card-destaque {
+        padding: 26px 18px;
+    }
+
+    .mega-icone-fosil {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+
+    .mega-galeria,
+    .mega-galeria-preguica,
+    .mega-galeria-mastodonte,
+    .mega-galeria-tigre,
+    .mega-galeria-tatu,
+    .mega-galeria-toxodonte,
+    .mega-galeria-cavalo {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 18px;
+    }
+
+    .megafauna-ampliar img {
+        height: auto;
+    }
+
+    .megafauna-outros-bloco {
+        margin-top: 32px;
+    }
+
+    .megafauna-outros-topo {
+        padding: 28px 20px;
+        margin-bottom: 22px;
+    }
+
+    .megafauna-outros-lista {
+        gap: 20px;
+    }
+
     /* Menu Mobile */
     .menu-mobile {
         display: block;
@@ -2838,14 +3249,19 @@ main {
     .secao-como-chegar,
     .geo-abertura,
     .geo-capitulo,
-    .rupestre-abertura {
+    .rupestre-abertura,
+    .megafauna-abertura,
+    .mega-card,
+    .mega-card-destaque,
+    .megafauna-outros-topo {
         padding: 24px 16px;
     }
 
     .bloco-teste,
     .secao-como-chegar,
     .secao-geologia,
-    .secao-rupestre {
+    .secao-rupestre,
+    .secao-megafauna {
         margin-left: 12px;
         margin-right: 12px;
     }
