@@ -68,6 +68,107 @@ function trocarIdioma(lang) {
 }
 
 /* ==========================================================================
+   Comparador Interativo Antes e Depois (Pinturas Rupestres)
+   ========================================================================== */
+document.querySelectorAll('.comparador-bloco').forEach((bloco) => {
+    const palco = bloco.querySelector('.comparador-palco');
+    const range = bloco.querySelector('.comparador-range');
+    const botoes = bloco.querySelectorAll('.comparador-btn');
+    if (!palco || !range) return;
+
+    let animacaoId = null;
+
+    const aplicarPosicao = (valor) => {
+        const v = Math.max(0, Math.min(100, Number(valor)));
+        palco.style.setProperty('--posicao', `${v}%`);
+        range.value = String(Math.round(v));
+
+        botoes.forEach((btn) => {
+            btn.classList.toggle('ativo', Number(btn.dataset.pos) === Math.round(v));
+        });
+    };
+
+    range.addEventListener('input', () => {
+        if (animacaoId) {
+            cancelAnimationFrame(animacaoId);
+            animacaoId = null;
+        }
+        aplicarPosicao(range.value);
+    });
+
+    botoes.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const alvo = Number(btn.dataset.pos);
+            const inicio = Number(range.value);
+            const duracao = 380;
+            const t0 = performance.now();
+
+            if (animacaoId) cancelAnimationFrame(animacaoId);
+
+            const animar = (agora) => {
+                const progresso = Math.min(1, (agora - t0) / duracao);
+                const ease = 1 - Math.pow(1 - progresso, 3);
+                aplicarPosicao(inicio + (alvo - inicio) * ease);
+
+                if (progresso < 1) {
+                    animacaoId = requestAnimationFrame(animar);
+                } else {
+                    animacaoId = null;
+                }
+            };
+
+            animacaoId = requestAnimationFrame(animar);
+        });
+    });
+});
+
+/* ==========================================================================
+   Modal Lightbox para Ampliar Registros da Galeria de Vandalismo
+   ========================================================================== */
+const modalLightbox = document.getElementById('lightbox-vandalismo');
+
+if (modalLightbox) {
+    const imgLightbox = modalLightbox.querySelector('.lightbox-img');
+    const legendaLightbox = modalLightbox.querySelector('.lightbox-legenda');
+    const btnFecharLightbox = modalLightbox.querySelector('.lightbox-fechar');
+
+    const fecharLightbox = () => {
+        modalLightbox.hidden = true;
+        imgLightbox.src = '';
+        document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('.vandalismo-ampliar').forEach((gatilho) => {
+        gatilho.addEventListener('click', () => {
+            const src = gatilho.dataset.full;
+            const legenda = gatilho.dataset.caption || '';
+            const imgInterna = gatilho.querySelector('img');
+
+            imgLightbox.src = src;
+            imgLightbox.alt = imgInterna ? imgInterna.alt : legenda;
+            legendaLightbox.textContent = legenda;
+            modalLightbox.hidden = false;
+            document.body.style.overflow = 'hidden';
+            btnFecharLightbox?.focus();
+        });
+    });
+
+    btnFecharLightbox?.addEventListener('click', fecharLightbox);
+
+    modalLightbox.addEventListener('click', (event) => {
+        if (event.target === modalLightbox) {
+            fecharLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modalLightbox.hidden) {
+            fecharLightbox();
+        }
+    });
+}
+
+/* ==========================================================================
    Transição entre Páginas (Usa View Transitions nativas sem atraso;
    aplica fallback rápido apenas se o navegador não suportar)
    ========================================================================== */
