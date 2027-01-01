@@ -30,15 +30,22 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 /* Controle dos menus (Desktop e Mobile) */
+const fecharMenuDesktop = () => {
+    menuLateral?.classList.remove('ativo');
+    document.body.classList.remove('menu-desktop-aberto');
+    botaoMenu?.setAttribute('aria-expanded', 'false');
+};
+
 if (botaoMenu) {
     botaoMenu.addEventListener('click', () => {
         const isMobile = window.matchMedia('(max-width: 768px)').matches;
         if (isMobile && menuMobile) {
             const abertoMobile = menuMobile.classList.toggle('ativo');
-            menuLateral?.classList.remove('ativo');
+            fecharMenuDesktop();
             botaoMenu.setAttribute('aria-expanded', String(abertoMobile));
         } else if (menuLateral) {
             const abertoDesktop = menuLateral.classList.toggle('ativo');
+            document.body.classList.toggle('menu-desktop-aberto', abertoDesktop);
             menuMobile?.classList.remove('ativo');
             botaoMenu.setAttribute('aria-expanded', String(abertoDesktop));
         }
@@ -46,11 +53,33 @@ if (botaoMenu) {
 }
 
 if (fecharDesktop) {
-    fecharDesktop.addEventListener('click', () => {
-        menuLateral.classList.remove('ativo');
-        botaoMenu.setAttribute('aria-expanded', 'false');
-    });
+    fecharDesktop.addEventListener('click', fecharMenuDesktop);
 }
+
+/* Fecha o menu lateral desktop ao clicar fora dele (no backdrop) ou pressionar Esc */
+document.addEventListener('click', (event) => {
+    if (
+        document.body.classList.contains('menu-desktop-aberto') &&
+        menuLateral &&
+        !menuLateral.contains(event.target) &&
+        botaoMenu &&
+        !botaoMenu.contains(event.target)
+    ) {
+        fecharMenuDesktop();
+    }
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        if (document.body.classList.contains('menu-desktop-aberto')) {
+            fecharMenuDesktop();
+        }
+        if (menuMobile?.classList.contains('ativo')) {
+            menuMobile.classList.remove('ativo');
+            botaoMenu?.setAttribute('aria-expanded', 'false');
+        }
+    }
+});
 
 if (fecharMobile) {
     fecharMobile.addEventListener('click', () => {
@@ -63,8 +92,7 @@ if (fecharMobile) {
 document.querySelectorAll('.menu-mobile a, .menu-lateral a').forEach((link) => {
     link.addEventListener('click', () => {
         menuMobile?.classList.remove('ativo');
-        menuLateral?.classList.remove('ativo');
-        botaoMenu?.setAttribute('aria-expanded', 'false');
+        fecharMenuDesktop();
     });
 });
 
