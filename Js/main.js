@@ -147,7 +147,7 @@ if (modalLightbox) {
         document.body.style.overflow = '';
     };
 
-    document.querySelectorAll('.vandalismo-ampliar, .megafauna-ampliar').forEach((gatilho) => {
+    document.querySelectorAll('.vandalismo-ampliar, .megafauna-ampliar, .raridade-ampliar').forEach((gatilho) => {
         gatilho.addEventListener('click', () => {
             if (gatilho.classList.contains('mega-foto-pendente')) return;
 

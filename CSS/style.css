@@ -2474,6 +2474,280 @@ main {
 }
 
 /* ==========================================================================
+   Bloco Final: Curiosidades Científicas (Geologia — Raridade Mundial)
+   ========================================================================== */
+.secao-raridade {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.raridade-cabecalho {
+    text-align: center;
+    padding: 46px 44px 38px;
+    margin-bottom: 30px;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.92) 0%, rgba(254, 236, 224, 0.82) 100%);
+    border-top: 6px solid var(--cor-verde-menu);
+    border-radius: 16px;
+    box-shadow: 0 14px 36px rgba(58, 38, 27, 0.09);
+}
+
+.raridade-cabecalho .geo-titulo-principal {
+    margin-bottom: 0;
+}
+
+.raridade-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Card 1: Protagonista Internacional ("Uma raridade em granito") */
+.raridade-card-protagonista {
+    padding: 46px 46px;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse 85% 50% at 15% 0%, rgba(198, 103, 47, 0.24) 0%, transparent 68%),
+        linear-gradient(155deg, #013920 0%, #022b18 52%, #191410 100%);
+    border-top: 6px solid var(--cor-terracota-mobile);
+    box-shadow: 0 22px 50px rgba(1, 35, 19, 0.26);
+    color: var(--cor-fundo);
+}
+
+.raridade-protagonista-topo {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.raridade-selo-ouro {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #ffd3b3;
+    background-color: rgba(198, 103, 47, 0.3);
+    border: 1px solid rgba(246, 173, 123, 0.6);
+    padding: 6px 15px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.raridade-protagonista-texto h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.85rem, 3.1vw, 2.6rem);
+    line-height: 1.18;
+    letter-spacing: 0.9px;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.raridade-protagonista-texto p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.03rem, 1.35vw, 1.16rem);
+    line-height: 1.86;
+    color: rgba(254, 228, 213, 0.94);
+}
+
+.raridade-protagonista-texto strong {
+    color: #ffb884;
+    font-weight: 600;
+}
+
+.raridade-orgulho-local {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background-color: rgba(254, 228, 213, 0.1);
+    border: 1px solid rgba(254, 228, 213, 0.24);
+    border-left: 4px solid var(--cor-terracota-mobile);
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--cor-fundo);
+}
+
+.raridade-bandeira-br {
+    width: 38px;
+    height: 27px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Amostra de Granito ao lado do texto */
+.raridade-amostra-granito {
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.28);
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(254, 228, 213, 0.22);
+}
+
+.raridade-ampliar {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: 11px;
+    overflow: hidden;
+    background: transparent;
+    cursor: zoom-in;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.raridade-ampliar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+}
+
+.raridade-ampliar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.raridade-ampliar:hover img {
+    transform: scale(1.035);
+}
+
+.raridade-ampliar:hover .mega-zoom-badge {
+    background-color: var(--cor-terracota-mobile);
+    opacity: 1;
+}
+
+.raridade-amostra-legenda {
+    margin-top: 11px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: rgba(254, 228, 213, 0.86);
+    text-align: center;
+}
+
+.raridade-amostra-legenda strong {
+    color: #ffb884;
+}
+
+/* Sub-vitrine dos 3 parques mundiais com bandeiras */
+.raridade-mundo-bloco {
+    margin-top: 36px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(254, 228, 213, 0.18);
+}
+
+.raridade-mundo-titulo {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.raridade-mundo-titulo span {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(254, 228, 213, 0.88);
+}
+
+/* Proporções exatas: Yosemite (1:1), Joshua Tree (1.5:1), Spitzkoppe (1.75:1) -> mesma altura sem cortar! */
+.raridade-mundo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.75fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.raridade-pais-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 13px;
+    overflow: hidden;
+    background-color: rgba(254, 228, 213, 0.09);
+    border: 1px solid rgba(254, 228, 213, 0.22);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.raridade-pais-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(246, 173, 123, 0.7);
+}
+
+.raridade-pais-card .raridade-ampliar {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.raridade-pais-card .raridade-ampliar:hover {
+    transform: none;
+}
+
+.raridade-pais-rodape {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 14px;
+    background-color: rgba(10, 22, 16, 0.72);
+}
+
+.raridade-bandeira {
+    width: 32px;
+    height: 22px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.raridade-pais-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.28;
+}
+
+.raridade-pais-info strong {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.raridade-pais-info span {
+    font-family: var(--fonte-corpo);
+    font-size: 0.8rem;
+    color: rgba(254, 228, 213, 0.78);
+}
+
+/* Duplas de fotos dos Cards 2 e 3: imagem 16:9 (1.778) + imagem 4:3 (1.333) -> mesma altura sem cortar! */
+.raridade-dupla {
+    display: grid;
+    grid-template-columns: 1.778fr 1.333fr;
+    gap: 18px;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+/* ==========================================================================
    Modal Lightbox para Ampliar Fotos da Galeria
    ========================================================================== */
 .lightbox-modal {
@@ -2577,6 +2851,14 @@ main {
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);
     line-height: 1.6;
     color: rgba(254, 228, 213, 0.9);
+}
+
+.rodape-iniciativa {
+    font-family: var(--fonte-corpo);
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.1vw, 0.98rem);
+    line-height: 1.5;
+    color: rgba(254, 228, 213, 0.82);
 }
 
 .rodape-divisor {
@@ -3167,6 +3449,50 @@ main {
         gap: 20px;
     }
 
+    /* Seção Curiosidades Científicas (Raridade Geológica) no Mobile */
+    .secao-raridade {
+        width: auto;
+        margin: 0 16px;
+    }
+
+    .raridade-cabecalho {
+        padding: 30px 20px 26px;
+        margin-bottom: 22px;
+    }
+
+    .raridade-lista {
+        gap: 22px;
+    }
+
+    .raridade-card-protagonista {
+        padding: 28px 18px;
+    }
+
+    .raridade-protagonista-topo {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .raridade-orgulho-local {
+        padding: 12px 14px;
+        font-size: 0.88rem;
+    }
+
+    .raridade-mundo-bloco {
+        margin-top: 26px;
+        padding-top: 22px;
+    }
+
+    .raridade-mundo-grid,
+    .raridade-dupla {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .raridade-ampliar img {
+        height: auto;
+    }
+
     /* Menu Mobile */
     .menu-mobile {
         display: block;
@@ -3314,7 +3640,9 @@ main {
     .megafauna-abertura,
     .mega-card,
     .mega-card-destaque,
-    .megafauna-outros-topo {
+    .megafauna-outros-topo,
+    .raridade-cabecalho,
+    .raridade-card-protagonista {
         padding: 24px 16px;
     }
 
@@ -3322,7 +3650,8 @@ main {
     .secao-como-chegar,
     .secao-geologia,
     .secao-rupestre,
-    .secao-megafauna {
+    .secao-megafauna,
+    .secao-raridade {
         margin-left: 12px;
         margin-right: 12px;
     }
