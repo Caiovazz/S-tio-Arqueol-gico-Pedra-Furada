@@ -3868,6 +3868,442 @@ main {
 }
 
 /* ==========================================================================
+   5. Seção: "Agradecimentos e Créditos Fotográficos"
+   ========================================================================== */
+.secao-creditos-fotos,
+.secao-administracao-oficial {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+    scroll-margin-top: 32px;
+}
+
+.creditos-painel {
+    padding: 54px 52px;
+    border-radius: 18px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.95) 0%, rgba(254, 236, 224, 0.86) 100%);
+    border-top: 6px solid var(--cor-terracota-mobile);
+    box-shadow: 0 18px 44px rgba(58, 38, 27, 0.1);
+}
+
+.creditos-intro {
+    max-width: 800px;
+    margin: 0 auto 34px;
+    text-align: left;
+}
+
+.creditos-colaboradores-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    text-align: left;
+}
+
+.colaborador-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 24px;
+    border-radius: 15px;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(198, 103, 47, 0.28);
+    border-left: 5px solid var(--cor-terracota-mobile);
+    box-shadow: 0 10px 24px rgba(58, 38, 27, 0.06);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.colaborador-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-terracota-mobile);
+    box-shadow: 0 16px 34px rgba(58, 38, 27, 0.14);
+}
+
+.colaborador-card-verde {
+    border-color: rgba(1, 65, 36, 0.22);
+    border-left-color: var(--cor-verde-menu);
+}
+
+.colaborador-card-verde:hover {
+    border-color: var(--cor-verde-menu);
+}
+
+.colaborador-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.colaborador-icone-camera {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(198, 103, 47, 0.14);
+    color: var(--cor-terracota-mobile);
+}
+
+.colaborador-card-verde .colaborador-icone-camera {
+    background-color: rgba(1, 65, 36, 0.11);
+    color: var(--cor-verde-menu);
+}
+
+.colaborador-icone-camera svg {
+    width: 24px;
+    height: 24px;
+}
+
+.colaborador-identidade {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.colaborador-identidade h3 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: 1.38rem;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    color: var(--cor-verde-menu);
+}
+
+.colaborador-card-verde .colaborador-identidade h3 {
+    color: var(--cor-terracota-mobile);
+}
+
+.colaborador-identidade span {
+    font-family: var(--fonte-corpo);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: rgba(58, 38, 27, 0.82);
+}
+
+.colaborador-insta-btn {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--cor-verde-menu);
+    background-color: rgba(1, 65, 36, 0.08);
+    border: 1px solid rgba(1, 65, 36, 0.22);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.colaborador-insta-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.colaborador-card:hover .colaborador-insta-btn {
+    background-color: var(--cor-terracota-mobile);
+    border-color: var(--cor-terracota-mobile);
+    color: #ffffff;
+}
+
+.colaborador-card-verde:hover .colaborador-insta-btn {
+    background-color: var(--cor-verde-menu);
+    border-color: var(--cor-verde-menu);
+    color: #ffffff;
+}
+
+/* Faixa Acervo Próprio */
+.creditos-acervo-proprio {
+    margin-top: 24px;
+    padding: 18px 24px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: rgba(1, 65, 36, 0.08);
+    border: 1px solid rgba(1, 65, 36, 0.22);
+}
+
+.creditos-acervo-icone {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-verde-menu);
+    color: var(--cor-fundo);
+}
+
+.creditos-acervo-icone svg {
+    width: 18px;
+    height: 18px;
+}
+
+.creditos-acervo-proprio p {
+    font-family: var(--fonte-corpo);
+    font-size: 1.02rem;
+    color: var(--cor-texto-escuro);
+}
+
+.creditos-acervo-proprio strong {
+    color: var(--cor-verde-menu);
+}
+
+/* Nota Legal de Direitos e Autorização */
+.creditos-nota-direitos {
+    margin-top: 22px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    text-align: left;
+    background-color: rgba(198, 103, 47, 0.08);
+    border-left: 4px solid var(--cor-terracota-mobile);
+}
+
+.creditos-nota-direitos p {
+    font-family: var(--fonte-corpo);
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: var(--cor-texto-escuro);
+}
+
+.creditos-nota-direitos a {
+    color: var(--cor-verde-menu);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.creditos-nota-direitos a:hover {
+    color: var(--cor-terracota-mobile);
+}
+
+/* ==========================================================================
+   6. Seção: "Administração do Parque (Contatos Oficiais)"
+   ========================================================================== */
+.administracao-painel {
+    padding: 52px 50px;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(198, 103, 47, 0.22) 0%, transparent 72%),
+        linear-gradient(155deg, #014124 0%, #022e19 56%, #141714 100%);
+    border-top: 6px solid var(--cor-terracota-mobile);
+    box-shadow: 0 22px 50px rgba(1, 35, 19, 0.25);
+    color: var(--cor-fundo);
+}
+
+.administracao-cabecalho {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 34px;
+}
+
+.administracao-etiqueta {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #ffd0ad;
+    background-color: rgba(198, 103, 47, 0.28);
+    border: 1px solid rgba(246, 173, 123, 0.56);
+    padding: 6px 15px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.administracao-cabecalho h2 {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+    line-height: 1.18;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.administracao-cabecalho h2::after {
+    content: "";
+    display: block;
+    width: 88px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 2px;
+    background-color: var(--cor-terracota-mobile);
+}
+
+.administracao-cabecalho p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.02rem, 1.32vw, 1.15rem);
+    line-height: 1.84;
+    color: rgba(254, 228, 213, 0.94);
+}
+
+.administracao-cabecalho strong {
+    color: #ffc296;
+}
+
+.administracao-canais-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 18px;
+}
+
+.admin-canal-card {
+    padding: 26px 24px;
+    border-radius: 15px;
+    background-color: rgba(254, 228, 213, 0.09);
+    border: 1px solid rgba(254, 228, 213, 0.22);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.admin-canal-icone {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(198, 103, 47, 0.28);
+    border: 1px solid rgba(246, 173, 123, 0.5);
+    color: #ffdbb8;
+    flex-shrink: 0;
+}
+
+.admin-canal-icone svg {
+    width: 22px;
+    height: 22px;
+}
+
+.admin-canal-rotulo {
+    font-family: var(--fonte-corpo);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffc296;
+}
+
+.admin-canal-destaque {
+    font-family: var(--fonte-menu);
+    font-size: 1.65rem;
+    letter-spacing: 0.8px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.22s ease;
+}
+
+.admin-canal-destaque:hover {
+    color: #ffc296;
+}
+
+.admin-canal-obs {
+    font-family: var(--fonte-corpo);
+    font-size: 0.86rem;
+    color: rgba(254, 228, 213, 0.76);
+}
+
+.admin-emails-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.admin-emails-lista a {
+    font-family: var(--fonte-corpo);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background-color: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(254, 228, 213, 0.18);
+    word-break: break-all;
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.admin-emails-lista a:hover {
+    background-color: rgba(198, 103, 47, 0.36);
+    border-color: rgba(246, 173, 123, 0.65);
+}
+
+.admin-canal-portal {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: rgba(198, 103, 47, 0.16);
+    border-color: rgba(246, 173, 123, 0.42);
+}
+
+.admin-portal-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 540px;
+}
+
+.admin-portal-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-portal-texto p {
+    font-family: var(--fonte-corpo);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(254, 228, 213, 0.95);
+}
+
+.admin-portal-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background-color: var(--cor-terracota-mobile);
+    border: 2px solid rgba(255, 238, 225, 0.6);
+    color: #ffffff;
+    font-family: var(--fonte-menu);
+    font-size: 1.12rem;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.admin-portal-btn:hover {
+    background-color: #df7739;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+}
+
+.admin-portal-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
    Modal Lightbox para Ampliar Fotos da Galeria
    ========================================================================== */
 .lightbox-modal {
@@ -4756,6 +5192,50 @@ main {
         padding: 18px 16px;
     }
 
+    /* Seções Créditos Fotográficos e Administração Oficial no Mobile */
+    .secao-creditos-fotos,
+    .secao-administracao-oficial {
+        width: auto;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .creditos-painel,
+    .administracao-painel {
+        padding: 32px 20px;
+    }
+
+    .creditos-colaboradores-grid,
+    .administracao-canais-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .colaborador-card,
+    .admin-canal-card {
+        padding: 20px 18px;
+    }
+
+    .creditos-acervo-proprio {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 18px;
+    }
+
+    .admin-canal-portal {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .admin-portal-btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 1.02rem;
+        padding: 13px 18px;
+    }
+
     /* Menu Mobile Estilizado (Atmosfera Arqueológica e Natural) */
     .menu-mobile {
         display: flex;
@@ -5041,7 +5521,9 @@ main {
     .sobre-painel-principal,
     .fontes-painel,
     .turismo-alerta-painel,
-    .autor-painel {
+    .autor-painel,
+    .creditos-painel,
+    .administracao-painel {
         padding: 24px 16px;
     }
 
@@ -5054,7 +5536,9 @@ main {
     .secao-sobre-projeto,
     .secao-fontes-completas,
     .secao-turismo-consciente,
-    .secao-autor {
+    .secao-autor,
+    .secao-creditos-fotos,
+    .secao-administracao-oficial {
         margin-left: 12px;
         margin-right: 12px;
     }
