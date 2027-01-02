@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://parquepedrafurada.com.br/sitemap.xml
