@@ -4304,6 +4304,165 @@ main {
 }
 
 /* ==========================================================================
+   7. Mini Seção de Destaque: Formulário de Avaliação (Google Forms)
+   ========================================================================== */
+.secao-avaliacao {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 48px);
+    max-width: 960px;
+    margin: 0 auto;
+    scroll-margin-top: 32px;
+}
+
+.avaliacao-painel {
+    position: relative;
+    padding: 52px 48px;
+    border-radius: 20px;
+    text-align: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 75% 60% at 50% 0%, rgba(254, 228, 213, 0.2) 0%, transparent 68%),
+        linear-gradient(145deg, #c6672f 0%, #9f4919 42%, #013d22 100%);
+    border: 2px solid rgba(254, 228, 213, 0.5);
+    box-shadow:
+        0 24px 52px rgba(36, 18, 8, 0.28),
+        0 0 0 7px rgba(198, 103, 47, 0.16);
+    color: var(--cor-fundo);
+}
+
+.avaliacao-selo-tempo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 17px;
+    border-radius: 999px;
+    background-color: rgba(1, 35, 19, 0.55);
+    border: 1px solid rgba(254, 228, 213, 0.48);
+    color: #fff6ef;
+    font-family: var(--fonte-corpo);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.avaliacao-selo-tempo svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: #ffd6b8;
+}
+
+.avaliacao-titulo {
+    font-family: var(--fonte-menu);
+    font-weight: 400;
+    font-size: clamp(1.95rem, 3.5vw, 2.85rem);
+    line-height: 1.18;
+    letter-spacing: 0.9px;
+    color: #ffffff;
+    max-width: 720px;
+    margin: 0 auto 22px;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.avaliacao-titulo::after {
+    content: "";
+    display: block;
+    width: 86px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 2px;
+    background-color: var(--cor-fundo);
+}
+
+.avaliacao-texto {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.avaliacao-texto p {
+    font-family: var(--fonte-corpo);
+    font-size: clamp(1.03rem, 1.35vw, 1.18rem);
+    line-height: 1.82;
+    color: rgba(255, 248, 242, 0.94);
+}
+
+.avaliacao-texto-enfase {
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: rgba(0, 0, 0, 0.18);
+    border: 1px solid rgba(254, 228, 213, 0.25);
+    padding: 14px 20px;
+    border-radius: 12px;
+}
+
+.avaliacao-acao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.avaliacao-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-verde-menu);
+    border: 2px solid #ffffff;
+    font-family: var(--fonte-menu);
+    font-size: clamp(1.18rem, 1.8vw, 1.4rem);
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.34),
+        0 0 0 5px rgba(254, 228, 213, 0.22);
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.28s ease;
+}
+
+.avaliacao-btn:hover {
+    background-color: #ffffff;
+    color: #9b4312;
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.42),
+        0 0 0 7px rgba(255, 255, 255, 0.28);
+}
+
+.avaliacao-btn-icone {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+}
+
+.avaliacao-btn-seta {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+.avaliacao-nota-rodape {
+    font-family: var(--fonte-corpo);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(254, 228, 213, 0.86);
+}
+
+/* ==========================================================================
    Modal Lightbox para Ampliar Fotos da Galeria
    ========================================================================== */
 .lightbox-modal {
@@ -5236,6 +5395,34 @@ main {
         padding: 13px 18px;
     }
 
+    /* Mini Seção de Avaliação no Mobile */
+    .secao-avaliacao {
+        width: auto;
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .avaliacao-painel {
+        padding: 34px 20px;
+    }
+
+    .avaliacao-selo-tempo {
+        font-size: 0.72rem;
+        letter-spacing: 0.8px;
+        padding: 6px 13px;
+    }
+
+    .avaliacao-texto-enfase {
+        padding: 12px 15px;
+    }
+
+    .avaliacao-btn {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 1.12rem;
+        text-align: center;
+    }
+
     /* Menu Mobile Estilizado (Atmosfera Arqueológica e Natural) */
     .menu-mobile {
         display: flex;
@@ -5523,7 +5710,8 @@ main {
     .turismo-alerta-painel,
     .autor-painel,
     .creditos-painel,
-    .administracao-painel {
+    .administracao-painel,
+    .avaliacao-painel {
         padding: 24px 16px;
     }
 
@@ -5538,7 +5726,8 @@ main {
     .secao-turismo-consciente,
     .secao-autor,
     .secao-creditos-fotos,
-    .secao-administracao-oficial {
+    .secao-administracao-oficial,
+    .secao-avaliacao {
         margin-left: 12px;
         margin-right: 12px;
     }
